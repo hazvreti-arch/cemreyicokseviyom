@@ -590,8 +590,7 @@ h1:before{inset:-62% -28%;background:radial-gradient(ellipse,rgba(239,170,194,.3
   <button class="control theme" id="theme" type="button" aria-label="gece moduna geç" title="gece modu">☾</button>
   <button class="control pause" id="pause" type="button" aria-label="animasyonları durdur" title="animasyonları durdur">Ⅱ</button>
 
-  <script>
-
+  <style>
     /* Keep the hero fitted to the actually visible mobile viewport. */
     main {
       inset: auto;
@@ -603,7 +602,8 @@ h1:before{inset:-62% -28%;background:radial-gradient(ellipse,rgba(239,170,194,.3
     @supports (height: 100dvh) {
       main { height: var(--visible-height, 100dvh); }
     }
-
+  </style>
+  <script>
     (() => {
       const body = document.body;
       const theme = document.getElementById('theme');

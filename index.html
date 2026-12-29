@@ -334,6 +334,15 @@
     @keyframes wavePulse { 0%,100% { opacity: .10; } 35% { opacity: .62; } 60% { opacity: .2; } }
     @keyframes pop { 0% { opacity: 0; transform: translate3d(0,0,0) scale(.35) rotate(0); } 12% { opacity: .95; } 100% { opacity: 0; transform: translate3d(var(--dx),var(--dy),0) scale(1.15) rotate(var(--turn)); } }
 
+    @media (max-width: 700px), (pointer: coarse) {
+      .hearts .heart:nth-of-type(n+11) { display: none; }
+      .heart-wave { display: none; }
+      .leaves .leaf:nth-child(n+4) { display: none; }
+      .meteor.second { display: none; }
+      .aurora::before { width: 94vw; height: 42vh; }
+      .aurora::after { width: 82vw; height: 40vh; }
+      .constellation { opacity: .13; }
+    }
     @media (max-width: 480px) {
       main { width: calc(100% - 30px); }
       h1 { font-size: clamp(2.15rem, 9.4vw, 3.25rem); letter-spacing: -.07em; }
@@ -345,6 +354,15 @@
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
       .heart, .leaf, .meteor { opacity: .18; transform: translateY(-25vh); }
     }
+    body.economy-mode .heart-wave,
+    body.economy-mode .leaves,
+    body.economy-mode .meteor.second { display: none; }
+    body.economy-mode .hearts .heart:nth-of-type(n+8) { display: none; }
+    body.economy-mode .aurora::after { display: none; }
+    body.economy-mode .color-cycle,
+    body.economy-mode .constellation,
+    body.economy-mode .stars { animation: none; }
+    body.paused *, body.paused *::before, body.paused *::after { animation-play-state: paused !important; }
   </style>
 </head>
 <body>
@@ -414,8 +432,14 @@
       const hearts = document.getElementById('hearts');
       const message = document.getElementById('message');
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      const memory = navigator.deviceMemory || 8;
+      const cores = navigator.hardwareConcurrency || 8;
+      const economy = Boolean(connection && connection.saveData) || memory <= 4 || cores <= 4;
+      if (economy) body.classList.add('economy-mode');
       const particles = new Set();
       let lastTrail = 0;
+      let tapFrame = 0;
       let holdTimer = 0;
       let held = false;
       let waveTimer = 0;
@@ -429,7 +453,8 @@
 
       if (reduceMotion) return;
 
-      function makeBurst(x, y, amount = 10) {
+      function makeBurst(x, y, requested = 10) {
+        const amount = Math.min(requested, Math.max(0, 30 - particles.size));
         const symbols = ['♥', '♡', '✦'];
         for (let i = 0; i < amount; i++) {
           const particle = document.createElement('span');
@@ -451,9 +476,8 @@
           }, { once: true });
         }
         message.classList.remove('tap-pulse');
-        void message.offsetWidth;
-        message.classList.add('tap-pulse');
-        window.setTimeout(() => message.classList.remove('tap-pulse'), 420);
+        if (tapFrame) window.cancelAnimationFrame(tapFrame);
+        tapFrame = window.requestAnimationFrame(() => message.classList.add('tap-pulse'));
       }
 
       function startSurprise(x, y) {
@@ -465,7 +489,7 @@
       }
 
       document.addEventListener('pointerdown', (event) => {
-        if (event.target.closest('.mode')) return;
+        if (event.target.closest('.mode') || !event.isPrimary) return;
         held = false;
         holdTimer = window.setTimeout(() => startSurprise(event.clientX, event.clientY), 520);
       }, { passive: true });
@@ -480,7 +504,9 @@
       document.addEventListener('pointermove', (event) => {
         if (event.pointerType === 'mouse' && event.buttons === 0) return;
         const now = performance.now();
-        if (now - lastTrail < 115 || particles.size > 26) return;
+        const trailLimit = economy ? 10 : 18;
+        const trailDelay = economy ? 160 : 115;
+        if (now - lastTrail < trailDelay || particles.size >= trailLimit) return;
         lastTrail = now;
         const trail = document.createElement('span');
         trail.className = 'burst';
@@ -502,6 +528,8 @@
       document.addEventListener('visibilitychange', () => {
         body.classList.toggle('paused', document.hidden);
       });
+      window.addEventListener('pagehide', () => body.classList.add('paused'), { once: true });
+      window.addEventListener('pageshow', () => body.classList.remove('paused'));
     })();
   </script>
   <style>

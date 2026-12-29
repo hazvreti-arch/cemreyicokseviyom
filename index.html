@@ -2,539 +2,448 @@
 <html lang="tr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#f8e9ec">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f8edf0">
   <meta name="description" content="cemreyi çok seviyorum">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg transform='translate(16 16)'%3E%3Cg%3E%3CanimateTransform attributeName='transform' type='scale' values='1;1.12;1' dur='1.7s' repeatCount='indefinite'/%3E%3Cpath transform='translate(-16 -16)' fill='%23c76580' d='M16 28 3.8 15.7C-2.5 8.8 7.4-.8 15 7l1 1 1-1c7.6-7.8 17.5 1.8 11.2 8.7Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23c76580' d='M16 28 3.8 15.7C-2.5 8.8 7.4-.8 15 7l1 1 1-1c7.6-7.8 17.5 1.8 11.2 8.7Z'/%3E%3C/svg%3E">
   <title>cemreyi çok seviyorum</title>
   <style>
     :root {
       color-scheme: light;
-      --paper: #f8e9ec;
-      --rose: #c76580;
-      --deep: #824454;
+      --ink: #784451;
+      --pink: #c96f88;
       --heart: #cf7890;
-      --glow: rgba(203,104,133,.25);
-      --star: rgba(169,103,126,.66);
-      --aurora-a: rgba(255,172,197,.28);
-      --aurora-b: rgba(190,160,224,.20);
+      --glow: rgba(205,116,145,.22);
+      --star: rgba(164,103,124,.7);
+      --night-bg: #17101b;
+      --app-height: 100svh;
     }
     * { box-sizing: border-box; }
-    html, body { width: 100%; min-width: 320px; min-height: 100%; margin: 0; }
-    body {
-      min-height: 100svh;
+    html {
+      width: 100%;
+      height: 100%;
+      margin: 0;
       overflow: hidden;
+      overscroll-behavior: none;
+      background: #f8edf0;
+      scrollbar-width: none;
+    }
+    html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+    body {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: var(--app-height);
+      min-height: 0;
+      margin: 0;
+      padding: 0;
       display: grid;
       place-items: center;
+      overflow: hidden;
+      overscroll-behavior: none;
       isolation: isolate;
-      color: var(--deep);
-      background:
-        radial-gradient(ellipse at 17% 17%, rgba(255,255,255,.95), transparent 36%),
-        radial-gradient(ellipse at 85% 82%, rgba(235,178,193,.52), transparent 42%),
-        linear-gradient(135deg, #fbf1ef 0%, #f5e2e7 54%, #f8ece9 100%);
+      color: var(--ink);
+      background: linear-gradient(135deg, #fbf4f1 0%, #f4e2e7 55%, #f8edf0 100%);
       -webkit-font-smoothing: antialiased;
-      transition: color .6s ease, background-color .6s ease;
       -webkit-tap-highlight-color: transparent;
       user-select: none;
+      touch-action: manipulation;
     }
     body::before, body::after {
       content: "";
       position: fixed;
       z-index: -4;
-      width: min(72vw, 620px);
+      width: min(74vw, 600px);
       aspect-ratio: 1;
-      border: 1px solid rgba(185,115,135,.10);
+      border: 1px solid rgba(185,115,135,.09);
       border-radius: 50%;
       pointer-events: none;
     }
-    body::before { top: -43vw; left: -29vw; }
-    body::after { right: -43vw; bottom: -54vw; width: min(95vw, 820px); }
+    body::before { top: -42vw; left: -28vw; }
+    body::after { right: -45vw; bottom: -52vw; width: min(96vw, 790px); }
 
-    /* Aurora, yumuşak renk döngüsü ve yıldız alanı */
-    .aurora, .color-cycle, .stars, .constellation, .hearts, .heart-wave, .leaves, .meteors {
+    /* Two soft, static color fields; only their transforms move. */
+    .glow {
       position: fixed;
+      z-index: -3;
       inset: 0;
+      overflow: hidden;
       pointer-events: none;
     }
-    .aurora { z-index: -3; overflow: hidden; }
-    .aurora::before, .aurora::after {
+    .glow::before, .glow::after {
       content: "";
       position: absolute;
-      width: 74vw;
-      height: 52vh;
-      border-radius: 50%;
-      background: radial-gradient(ellipse, var(--aurora-a), transparent 68%);
-      opacity: .62;
-      transform: translate3d(-12%, -10%, 0) rotate(-12deg);
-      animation: auroraMove 25s ease-in-out infinite alternate;
-    }
-    .aurora::after {
-      width: 68vw;
+      width: 72vw;
       height: 48vh;
-      right: -15%;
-      bottom: -12%;
-      background: radial-gradient(ellipse, var(--aurora-b), transparent 68%);
-      opacity: .56;
-      transform: translate3d(8%, 4%, 0) rotate(12deg);
-      animation-delay: -12s;
-      animation-duration: 31s;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(250,174,194,.28), transparent 69%);
+      transform: translate3d(-12%, -8%, 0);
+      animation: drift 30s ease-in-out infinite alternate;
     }
-    .color-cycle {
-      z-index: -2;
-      background:
-        radial-gradient(ellipse at 12% 90%, rgba(250,180,174,.26), transparent 44%),
-        radial-gradient(ellipse at 88% 8%, rgba(206,172,232,.22), transparent 45%);
-      opacity: .15;
-      animation: colorBreath 28s ease-in-out infinite alternate;
+    .glow::after {
+      right: -12%;
+      bottom: -10%;
+      width: 64vw;
+      height: 44vh;
+      background: radial-gradient(ellipse, rgba(189,159,219,.2), transparent 69%);
+      transform: translate3d(8%, 6%, 0);
+      animation-delay: -15s;
+      animation-duration: 35s;
     }
     .stars {
-      z-index: -1;
-      opacity: .82;
+      position: fixed;
+      z-index: -2;
+      inset: 0;
+      pointer-events: none;
       background-image:
-        radial-gradient(1.5px 1.5px at 12% 22%, var(--star) 50%, transparent 100%),
-        radial-gradient(1px 1px at 82% 18%, var(--star) 50%, transparent 100%),
-        radial-gradient(2px 2px at 74% 72%, var(--star) 50%, transparent 100%),
-        radial-gradient(1px 1px at 23% 78%, var(--star) 50%, transparent 100%),
+        radial-gradient(1px 1px at 12% 21%, var(--star) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 82% 17%, var(--star) 50%, transparent 100%),
+        radial-gradient(1px 1px at 73% 73%, var(--star) 50%, transparent 100%),
+        radial-gradient(1px 1px at 24% 79%, var(--star) 50%, transparent 100%),
         radial-gradient(1.5px 1.5px at 92% 48%, var(--star) 50%, transparent 100%),
         radial-gradient(1px 1px at 48% 12%, var(--star) 50%, transparent 100%),
-        radial-gradient(1.5px 1.5px at 6% 56%, var(--star) 50%, transparent 100%),
-        radial-gradient(1px 1px at 58% 88%, var(--star) 50%, transparent 100%);
-      animation: starDrift 14s ease-in-out infinite alternate;
+        radial-gradient(1px 1px at 6% 56%, var(--star) 50%, transparent 100%);
+      opacity: .78;
     }
     .stars::before, .stars::after {
       content: "✦";
       position: absolute;
       color: var(--star);
       font-size: 13px;
-      animation: twinkle 3.7s ease-in-out infinite;
+      animation: twinkle 4.6s ease-in-out infinite;
     }
-    .stars::before { top: 19%; left: 17%; }
-    .stars::after { right: 15%; bottom: 21%; font-size: 17px; animation-delay: -1.8s; }
+    .stars::before { top: 18%; left: 17%; }
+    .stars::after { right: 14%; bottom: 20%; font-size: 16px; animation-delay: -2.3s; }
 
-    /* Kalp biçimli takımyıldız */
-    .constellation {
-      z-index: 0;
-      inset: auto;
-      width: min(84vw, 430px);
-      height: auto;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -55%);
-      opacity: .22;
-      animation: constellationFloat 12s ease-in-out infinite;
-    }
-    .constellation path {
-      fill: none;
-      stroke: var(--rose);
-      stroke-width: 1;
-      stroke-dasharray: 3 8;
-      stroke-linecap: round;
-    }
-    .constellation circle { fill: var(--rose); }
-
-    /* Sürekli fakat sınırlı sayıdaki kalpler */
     .hearts {
-      z-index: 1;
+      position: fixed;
+      z-index: 0;
+      inset: 0;
       overflow: hidden;
       contain: strict;
-      opacity: .88;
-      animation: densityWave 34s ease-in-out infinite;
+      pointer-events: none;
     }
     .heart {
       position: absolute;
       left: var(--x);
-      bottom: -12vh;
-      display: block;
+      bottom: -9vh;
       color: var(--tone, var(--heart));
       font-family: Georgia, serif;
       font-size: var(--size, 22px);
       line-height: 1;
       opacity: 0;
-      text-shadow: 0 4px 18px var(--glow);
-      animation: rise var(--duration, 16s) var(--delay, 0s) linear infinite;
+      animation: floatUp var(--duration, 19s) var(--delay, 0s) linear infinite;
     }
-    .heart.depth { text-shadow: none; opacity: .75; }
-    .heart.wave {
-      animation-name: rise, wavePulse;
-      animation-duration: var(--duration, 18s), 30s;
-      animation-delay: var(--delay, 0s), -12s;
-      animation-timing-function: linear, ease-in-out;
-      animation-iteration-count: infinite, infinite;
-    }
-    .heart-wave {
-      z-index: 1;
-      overflow: hidden;
-      opacity: .1;
-      animation: wavePulse 31s ease-in-out infinite;
-    }
-    .heart-wave .heart { animation-duration: var(--duration, 20s); }
-    .leaves { z-index: 1; overflow: hidden; }
-    .leaf {
-      position: absolute;
-      left: var(--x);
-      bottom: -10vh;
-      color: rgba(185,135,139,.56);
-      font-size: var(--size, 16px);
-      opacity: 0;
-      animation: leafRise var(--duration, 22s) var(--delay, 0s) linear infinite;
-    }
-
-    /* Arada geçen ışık izli meteor kalpler */
-    .meteors { z-index: 1; overflow: hidden; }
+    .heart.far { opacity: 0; }
     .meteor {
-      position: absolute;
-      top: -12%;
-      left: -22%;
-      color: #d77e9a;
-      font: 21px/1 Georgia, serif;
+      position: fixed;
+      z-index: 0;
+      top: -14%;
+      left: -24%;
+      color: #cf7994;
+      font: 19px/1 Georgia, serif;
       opacity: 0;
-      text-shadow: 0 0 12px rgba(236,140,174,.7);
-      animation: meteorFlight 19s linear infinite;
+      pointer-events: none;
+      text-shadow: 0 0 10px rgba(236,140,174,.5);
+      animation: meteor 28s linear infinite;
     }
-    .meteor::before {
+    .meteor::after {
       content: "";
       position: absolute;
-      width: 118px;
-      height: 1px;
       top: 50%;
-      right: 13px;
-      background: linear-gradient(90deg, transparent, rgba(226,145,170,.7));
-      transform: rotate(-28deg);
+      right: 12px;
+      width: 96px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(226,145,170,.65));
+      transform: rotate(-25deg);
       transform-origin: right center;
     }
-    .meteor.second { animation-delay: -9.5s; animation-duration: 23s; font-size: 15px; }
-
     main {
       position: relative;
       z-index: 2;
-      width: min(100% - 34px, 1050px);
-      padding: 32px 0;
+      width: min(100% - 28px, 1050px);
+      padding: 18px 4px;
       text-align: center;
-      animation: appear 1.1s cubic-bezier(.2,.7,.2,1) both;
+      animation: appear .85s ease-out both;
     }
     h1 {
+      position: relative;
       display: inline-block;
+      isolation: isolate;
+      max-width: 100%;
       margin: 0;
-      color: var(--deep);
+      color: var(--ink);
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(2.25rem, 7.1vw, 6.1rem);
+      font-size: clamp(2rem, 8.2vw, 6rem);
       font-weight: 500;
-      line-height: 1.2;
+      line-height: 1.16;
       letter-spacing: -.065em;
       text-wrap: balance;
-      position: relative;
-      isolation: isolate;
-      text-shadow: 0 2px 16px var(--glow);
+      text-shadow: 0 2px 14px var(--glow);
     }
     h1::before {
       content: "";
       position: absolute;
       z-index: -1;
-      inset: -55% -24%;
+      inset: -48% -18%;
       border-radius: 50%;
       background: radial-gradient(ellipse, var(--glow), transparent 68%);
-      opacity: .55;
-      transform: scale(.9);
-      animation: textGlow 4.5s ease-in-out infinite alternate;
+      opacity: .62;
+      animation: halo 5.5s ease-in-out infinite alternate;
       pointer-events: none;
     }
-    h1 .heart-mark {
+    .heart-mark {
       display: inline-block;
-      color: var(--rose);
+      color: var(--pink);
       font-style: normal;
       transform-origin: center;
-      animation: pulse 2.4s ease-in-out infinite;
+      animation: beat 2.6s ease-in-out infinite;
     }
-
-    .mode {
+    .control {
       position: fixed;
       z-index: 5;
-      top: max(18px, env(safe-area-inset-top));
-      right: max(18px, env(safe-area-inset-right));
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       display: grid;
       place-items: center;
       padding: 0;
-      border: 1px solid rgba(155,94,117,.18);
+      border: 1px solid rgba(155,94,117,.2);
       border-radius: 50%;
-      color: var(--deep);
-      background: rgba(255,255,255,.3);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      font-size: 18px;
+      color: var(--ink);
+      background: rgba(255,255,255,.36);
+      font: 17px/1 system-ui, sans-serif;
       cursor: pointer;
-      transition: transform .25s, background .6s, color .6s, border-color .6s;
+      touch-action: manipulation;
     }
-    .mode:active { transform: scale(.9); }
-    .mode:focus-visible { outline: 2px solid var(--rose); outline-offset: 4px; }
+    .control:active { transform: scale(.93); }
+    .control:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
+    .theme { top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); }
+    .pause { bottom: max(14px, env(safe-area-inset-bottom)); right: max(14px, env(safe-area-inset-right)); }
+    body.night {
+      color-scheme: dark;
+      --ink: #f6dce8;
+      --pink: #f093b2;
+      --heart: #ee8eac;
+      --glow: rgba(242,114,163,.3);
+      --star: rgba(255,203,224,.8);
+      background: var(--night-bg);
+    }
+    body.night .control { color: #ffe1ec; background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.17); }
+    body.night .glow::before { background: radial-gradient(ellipse, rgba(164,73,120,.28), transparent 69%); }
+    body.night .glow::after { background: radial-gradient(ellipse, rgba(91,77,150,.25), transparent 69%); }
 
     .burst {
       position: fixed;
       z-index: 4;
       left: 0;
       top: 0;
+      color: var(--pink);
       pointer-events: none;
-      color: var(--tone, var(--heart));
       line-height: 1;
-      text-shadow: 0 2px 12px var(--glow);
-      animation: pop 1.15s cubic-bezier(.12,.72,.25,1) forwards;
+      animation: burst .95s cubic-bezier(.12,.72,.25,1) forwards;
     }
-    body.surprise .hearts { animation-duration: 4s; opacity: 1; }
-    body.surprise .constellation { opacity: .45; }
-    body.night {
-      color-scheme: dark;
-      --paper: #160f1a;
-      --rose: #f093b2;
-      --deep: #f6dce8;
-      --heart: #f08eae;
-      --glow: rgba(242,114,163,.34);
-      --star: rgba(255,203,224,.82);
-      --aurora-a: rgba(168,74,122,.32);
-      --aurora-b: rgba(96,77,151,.28);
-      background:
-        radial-gradient(ellipse at 17% 17%, rgba(107,56,85,.48), transparent 38%),
-        radial-gradient(ellipse at 84% 78%, rgba(76,61,117,.34), transparent 42%),
-        linear-gradient(135deg, #180f1c 0%, #241321 55%, #17101d 100%);
+    body.paused *, body.paused *::before, body.paused *::after {
+      animation-play-state: paused !important;
     }
-    body.night::before, body.night::after { border-color: rgba(246,177,207,.09); }
-    body.night .mode {
-      color: #ffe1ec;
-      background: rgba(255,255,255,.08);
-      border-color: rgba(255,255,255,.17);
+    @keyframes floatUp {
+      0% { transform: translate3d(0,0,0) rotate(-10deg) scale(.8); opacity: 0; }
+      12% { opacity: var(--alpha,.48); }
+      82% { opacity: var(--alpha,.48); }
+      100% { transform: translate3d(var(--drift,24px),-116svh,0) rotate(var(--turn,30deg)) scale(1.05); opacity: 0; }
     }
-    body.paused *, body.paused *::before, body.paused *::after { animation-play-state: paused !important; }
+    @keyframes drift {
+      from { transform: translate3d(-10%,-8%,0) scale(.96); opacity: .45; }
+      to { transform: translate3d(9%,9%,0) scale(1.04); opacity: .72; }
+    }
+    @keyframes twinkle {
+      0%,100% { opacity: .28; transform: scale(.78) rotate(0); }
+      50% { opacity: .9; transform: scale(1.12) rotate(20deg); }
+    }
+    @keyframes meteor {
+      0%, 7% { opacity: 0; transform: translate3d(0,0,0); }
+      10% { opacity: .75; }
+      26% { opacity: .6; }
+      32%,100% { opacity: 0; transform: translate3d(145vw,125vh,0); }
+    }
+    @keyframes appear {
+      from { opacity: 0; transform: translate3d(0,9px,0); }
+      to { opacity: 1; transform: translate3d(0,0,0); }
+    }
+    @keyframes halo {
+      from { opacity: .3; transform: scale(.9); }
+      to { opacity: .75; transform: scale(1.05); }
+    }
+    @keyframes beat {
+      0%,100% { transform: scale(.93); }
+      50% { transform: scale(1.12); }
+    }
+    @keyframes burst {
+      0% { opacity: 0; transform: translate3d(0,0,0) scale(.35) rotate(0); }
+      14% { opacity: .95; }
+      100% { opacity: 0; transform: translate3d(var(--dx),var(--dy),0) scale(1.1) rotate(var(--turn)); }
+    }
 
-    @keyframes rise {
-      0% { transform: translate3d(0,0,0) rotate(-12deg) scale(.78); opacity: 0; }
-      9% { opacity: var(--opacity, .5); }
-      80% { opacity: var(--opacity, .5); }
-      100% { transform: translate3d(var(--drift,28px),-118svh,0) rotate(var(--turn,35deg)) scale(1.08); opacity: 0; }
-    }
-    @keyframes leafRise {
-      0% { transform: translate3d(0,0,0) rotate(0) scale(.7); opacity: 0; }
-      12% { opacity: .52; }
-      100% { transform: translate3d(var(--drift,60px),-116svh,0) rotate(260deg) scale(1.1); opacity: 0; }
-    }
-    @keyframes meteorFlight {
-      0%, 8% { opacity: 0; transform: translate3d(0,0,0) rotate(0); }
-      12% { opacity: .8; }
-      28% { opacity: .65; }
-      34%, 100% { opacity: 0; transform: translate3d(145vw,125vh,0) rotate(8deg); }
-    }
-    @keyframes appear { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes pulse { 0%,100% { transform: scale(.92); opacity: .85; } 50% { transform: scale(1.12); opacity: 1; } }
-    @keyframes textGlow { from { opacity: .34; transform: scale(.88); } to { opacity: .82; transform: scale(1.08); } }
-    @keyframes twinkle { 0%,100% { opacity: .25; transform: scale(.75) rotate(0); } 50% { opacity: .95; transform: scale(1.2) rotate(24deg); } }
-    @keyframes starDrift { from { transform: translate3d(0,0,0); opacity: .55; } to { transform: translate3d(0,-8px,0); opacity: .95; } }
-    @keyframes auroraMove { from { transform: translate3d(-12%,-10%,0) rotate(-12deg); opacity: .38; } to { transform: translate3d(10%,13%,0) rotate(9deg); opacity: .72; } }
-    @keyframes colorBreath { from { opacity: .1; transform: translate3d(-2%,1%,0); } to { opacity: .42; transform: translate3d(2%,-1%,0); } }
-    @keyframes constellationFloat { 0%,100% { opacity: .13; translate: 0 0; } 50% { opacity: .28; translate: 0 -9px; } }
-    @keyframes densityWave { 0%,100% { opacity: .72; } 45% { opacity: 1; } 70% { opacity: .86; } }
-    @keyframes wavePulse { 0%,100% { opacity: .10; } 35% { opacity: .62; } 60% { opacity: .2; } }
-    @keyframes pop { 0% { opacity: 0; transform: translate3d(0,0,0) scale(.35) rotate(0); } 12% { opacity: .95; } 100% { opacity: 0; transform: translate3d(var(--dx),var(--dy),0) scale(1.15) rotate(var(--turn)); } }
-
-    @media (max-width: 700px), (pointer: coarse) {
-      .hearts .heart:nth-of-type(n+11) { display: none; }
-      .heart-wave { display: none; }
-      .leaves .leaf:nth-child(n+4) { display: none; }
-      .meteor.second { display: none; }
-      .aurora::before { width: 94vw; height: 42vh; }
-      .aurora::after { width: 82vw; height: 40vh; }
-      .constellation { opacity: .13; }
+    /* Touch devices get a smaller scene; landscape phones still fit one screen. */
+    @media (pointer: coarse), (max-width: 700px) {
+      .heart:nth-of-type(n+7) { display: none; }
+      .glow::after { display: none; }
+      .meteor { animation-duration: 36s; }
+      .stars::after { display: none; }
     }
     @media (max-width: 480px) {
-      main { width: calc(100% - 30px); }
-      h1 { font-size: clamp(2.15rem, 9.4vw, 3.25rem); letter-spacing: -.07em; }
-      .heart { text-shadow: none; }
-      .constellation { width: 94vw; }
-      .mode { width: 38px; height: 38px; }
+      main { width: calc(100% - 28px); }
+      h1 { font-size: clamp(1.95rem, 8.4vw, 3.2rem); letter-spacing: -.07em; }
+      .control { width: 36px; height: 36px; }
+    }
+    @media (max-height: 430px) and (orientation: landscape) {
+      h1 { font-size: clamp(1.7rem, 7.5vh, 3.4rem); }
     }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-      .heart, .leaf, .meteor { opacity: .18; transform: translateY(-25vh); }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .heart { opacity: .22; transform: translateY(-25vh); }
+      .meteor { display: none; }
     }
-    body.economy-mode .heart-wave,
-    body.economy-mode .leaves,
-    body.economy-mode .meteor.second { display: none; }
-    body.economy-mode .hearts .heart:nth-of-type(n+8) { display: none; }
-    body.economy-mode .aurora::after { display: none; }
-    body.economy-mode .color-cycle,
-    body.economy-mode .constellation,
-    body.economy-mode .stars { animation: none; }
-    body.paused *, body.paused *::before, body.paused *::after { animation-play-state: paused !important; }
   </style>
 </head>
 <body>
-  <div class="aurora" aria-hidden="true"></div>
-  <div class="color-cycle" aria-hidden="true"></div>
+  <div class="night-surface" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
   <div class="stars" aria-hidden="true"></div>
-
-  <svg class="constellation" viewBox="0 0 430 280" aria-hidden="true">
-    <path d="M215 231 83 108 110 48 170 53 215 99 260 53 320 48 347 108 215 231Z"/>
-    <path d="M83 108 170 53 260 53 347 108M110 48 215 99 320 48M83 108 215 231 347 108"/>
-    <circle cx="83" cy="108" r="3"/><circle cx="110" cy="48" r="3"/>
-    <circle cx="170" cy="53" r="2.5"/><circle cx="215" cy="99" r="3"/>
-    <circle cx="260" cy="53" r="2.5"/><circle cx="320" cy="48" r="3"/>
-    <circle cx="347" cy="108" r="3"/><circle cx="215" cy="231" r="3"/>
-  </svg>
-
   <div class="hearts" id="hearts" aria-hidden="true">
-    <span class="heart" style="--x:3%;--size:19px;--duration:17s;--delay:-11s;--drift:35px;--turn:45deg;--opacity:.48">♡</span>
-    <span class="heart" style="--x:9%;--size:28px;--duration:21s;--delay:-3s;--drift:-24px;--turn:-35deg;--opacity:.42">♥</span>
-    <span class="heart depth" style="--x:16%;--size:15px;--duration:15s;--delay:-8s;--drift:22px;--turn:55deg;--opacity:.58">♡</span>
-    <span class="heart" style="--x:23%;--size:23px;--duration:19s;--delay:-15s;--drift:-32px;--turn:-25deg;--opacity:.38">♥</span>
-    <span class="heart" style="--x:30%;--size:17px;--duration:16s;--delay:-5s;--drift:30px;--turn:40deg;--opacity:.5">♡</span>
-    <span class="heart depth" style="--x:37%;--size:26px;--duration:22s;--delay:-17s;--drift:-28px;--turn:-45deg;--opacity:.4">♥</span>
-    <span class="heart" style="--x:44%;--size:16px;--duration:18s;--delay:-9s;--drift:23px;--turn:30deg;--opacity:.56">♡</span>
-    <span class="heart" style="--x:51%;--size:22px;--duration:20s;--delay:-2s;--drift:-35px;--turn:-30deg;--opacity:.44">♥</span>
-    <span class="heart depth" style="--x:58%;--size:18px;--duration:16s;--delay:-12s;--drift:26px;--turn:50deg;--opacity:.52">♡</span>
-    <span class="heart" style="--x:65%;--size:29px;--duration:23s;--delay:-6s;--drift:-22px;--turn:-40deg;--opacity:.36">♥</span>
-    <span class="heart" style="--x:72%;--size:16px;--duration:17s;--delay:-14s;--drift:32px;--turn:35deg;--opacity:.52">♡</span>
-    <span class="heart depth" style="--x:79%;--size:24px;--duration:21s;--delay:-10s;--drift:-28px;--turn:-50deg;--opacity:.4">♥</span>
-    <span class="heart" style="--x:86%;--size:18px;--duration:16s;--delay:-4s;--drift:25px;--turn:40deg;--opacity:.5">♡</span>
-    <span class="heart" style="--x:93%;--size:27px;--duration:22s;--delay:-16s;--drift:-34px;--turn:-35deg;--opacity:.38">♥</span>
-    <span class="heart wave" style="--x:13%;--size:13px;--duration:24s;--delay:-19s;--drift:42px;--turn:60deg;--opacity:.35">♡</span>
-    <span class="heart wave" style="--x:42%;--size:14px;--duration:25s;--delay:-13s;--drift:-40px;--turn:-55deg;--opacity:.34">♡</span>
-    <span class="heart wave" style="--x:70%;--size:14px;--duration:24s;--delay:-7s;--drift:38px;--turn:45deg;--opacity:.36">♡</span>
-    <span class="heart wave" style="--x:91%;--size:13px;--duration:26s;--delay:-20s;--drift:-38px;--turn:-60deg;--opacity:.32">♡</span>
+    <span class="heart" style="--x:4%;--size:19px;--duration:18s;--delay:-11s;--drift:34px;--turn:40deg;--alpha:.45">♡</span>
+    <span class="heart" style="--x:15%;--size:27px;--duration:22s;--delay:-3s;--drift:-24px;--turn:-30deg;--alpha:.4">♥</span>
+    <span class="heart far" style="--x:28%;--size:14px;--duration:16s;--delay:-8s;--drift:20px;--turn:45deg;--alpha:.5">♡</span>
+    <span class="heart" style="--x:42%;--size:23px;--duration:20s;--delay:-15s;--drift:-28px;--turn:-25deg;--alpha:.38">♥</span>
+    <span class="heart" style="--x:57%;--size:17px;--duration:17s;--delay:-5s;--drift:28px;--turn:35deg;--alpha:.48">♡</span>
+    <span class="heart" style="--x:71%;--size:26px;--duration:23s;--delay:-17s;--drift:-22px;--turn:-40deg;--alpha:.38">♥</span>
+    <span class="heart" style="--x:84%;--size:18px;--duration:18s;--delay:-9s;--drift:24px;--turn:30deg;--alpha:.48">♡</span>
+    <span class="heart far" style="--x:94%;--size:13px;--duration:24s;--delay:-13s;--drift:-30px;--turn:-45deg;--alpha:.34">♡</span>
   </div>
-  <div class="heart-wave" aria-hidden="true">
-    <span class="heart" style="--x:7%;--size:17px;--duration:21s;--delay:-15s;--drift:26px;--opacity:.45">♥</span>
-    <span class="heart" style="--x:21%;--size:13px;--duration:23s;--delay:-7s;--drift:-34px;--opacity:.35">♡</span>
-    <span class="heart" style="--x:34%;--size:21px;--duration:19s;--delay:-11s;--drift:32px;--opacity:.42">♥</span>
-    <span class="heart" style="--x:49%;--size:14px;--duration:24s;--delay:-18s;--drift:-28px;--opacity:.38">♡</span>
-    <span class="heart" style="--x:63%;--size:19px;--duration:22s;--delay:-4s;--drift:38px;--opacity:.4">♥</span>
-    <span class="heart" style="--x:77%;--size:14px;--duration:20s;--delay:-14s;--drift:-30px;--opacity:.36">♡</span>
-    <span class="heart" style="--x:89%;--size:20px;--duration:23s;--delay:-9s;--drift:25px;--opacity:.44">♥</span>
-  </div>
-  <div class="leaves" aria-hidden="true">
-    <span class="leaf" style="--x:8%;--size:15px;--duration:25s;--delay:-16s;--drift:44px">❧</span>
-    <span class="leaf" style="--x:27%;--size:12px;--duration:22s;--delay:-8s;--drift:-32px">✿</span>
-    <span class="leaf" style="--x:56%;--size:14px;--duration:27s;--delay:-21s;--drift:36px">❧</span>
-    <span class="leaf" style="--x:74%;--size:12px;--duration:24s;--delay:-11s;--drift:-42px">✿</span>
-    <span class="leaf" style="--x:92%;--size:16px;--duration:28s;--delay:-19s;--drift:28px">❧</span>
-  </div>
-  <div class="meteors" aria-hidden="true">
-    <span class="meteor">♥</span>
-    <span class="meteor second">♡</span>
-  </div>
-
-  <button class="mode" id="mode" type="button" aria-label="Gece moduna geç" title="Gece modu">☾</button>
+  <span class="meteor" aria-hidden="true">♥</span>
+  <button class="control theme" id="theme" type="button" aria-label="gece moduna geç" title="gece modu">☾</button>
+  <button class="control pause" id="pause" type="button" aria-label="animasyonları durdur" title="animasyonları durdur">Ⅱ</button>
   <main>
     <h1 id="message">cemreyi çok seviyorum <span class="heart-mark" aria-hidden="true">♥</span></h1>
   </main>
-
   <script>
     (() => {
+      const root = document.documentElement;
       const body = document.body;
-      const mode = document.getElementById('mode');
+      const theme = document.getElementById('theme');
+      const pause = document.getElementById('pause');
       const hearts = document.getElementById('hearts');
       const message = document.getElementById('message');
+      const visualViewport = window.visualViewport;
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-      const memory = navigator.deviceMemory || 8;
-      const cores = navigator.hardwareConcurrency || 8;
-      const economy = Boolean(connection && connection.saveData) || memory <= 4 || cores <= 4;
-      if (economy) body.classList.add('economy-mode');
-      const particles = new Set();
-      let lastTrail = 0;
-      let tapFrame = 0;
-      let holdTimer = 0;
-      let held = false;
-      let waveTimer = 0;
+      const lowPower = Boolean(connection && connection.saveData)
+        || (navigator.deviceMemory && navigator.deviceMemory <= 4)
+        || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+      const coarse = window.matchMedia('(pointer: coarse)').matches;
+      let particles = 0;
+      let pressTimer = 0;
+      let longPress = false;
+      let pressPosition = null;
+      let pulseFrame = 0;
+      let resizeFrame = 0;
 
-      mode.addEventListener('click', () => {
+      function fitViewport() {
+        const visibleHeight = visualViewport ? visualViewport.height : window.innerHeight;
+        root.style.setProperty('--app-height', Math.max(1, Math.round(visibleHeight)) + 'px');
+        if (window.scrollY || window.scrollX) window.scrollTo(0, 0);
+      }
+      fitViewport();
+      window.addEventListener('resize', () => {
+        cancelAnimationFrame(resizeFrame);
+        resizeFrame = requestAnimationFrame(fitViewport);
+      }, { passive: true });
+      if (visualViewport) {
+        visualViewport.addEventListener('resize', () => {
+          cancelAnimationFrame(resizeFrame);
+          resizeFrame = requestAnimationFrame(fitViewport);
+        }, { passive: true });
+      }
+
+      theme.addEventListener('click', () => {
         const night = body.classList.toggle('night');
-        mode.textContent = night ? '☀' : '☾';
-        mode.setAttribute('aria-label', night ? 'Gündüz moduna geç' : 'Gece moduna geç');
-        document.querySelector('meta[name="theme-color"]').content = night ? '#180f1c' : '#f8e9ec';
+        theme.textContent = night ? '☀' : '☾';
+        theme.setAttribute('aria-label', night ? 'gündüz moduna geç' : 'gece moduna geç');
+        theme.title = night ? 'gündüz modu' : 'gece modu';
+        document.querySelector('meta[name="theme-color"]').content = night ? '#17101b' : '#f8edf0';
       });
 
-      if (reduceMotion) return;
-
-      function makeBurst(x, y, requested = 10) {
-        const amount = Math.min(requested, Math.max(0, 30 - particles.size));
-        const symbols = ['♥', '♡', '✦'];
-        for (let i = 0; i < amount; i++) {
-          const particle = document.createElement('span');
-          const angle = (Math.PI * 2 * i / amount) + (Math.random() - .5) * .42;
-          const distance = 38 + Math.random() * 78;
-          particle.className = 'burst';
-          particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-          particle.style.left = x + 'px';
-          particle.style.top = y + 'px';
-          particle.style.fontSize = (11 + Math.random() * 13) + 'px';
-          particle.style.setProperty('--dx', (Math.cos(angle) * distance) + 'px');
-          particle.style.setProperty('--dy', (Math.sin(angle) * distance) + 'px');
-          particle.style.setProperty('--turn', (Math.random() * 90 - 45) + 'deg');
-          hearts.appendChild(particle);
-          particles.add(particle);
-          particle.addEventListener('animationend', () => {
-            particles.delete(particle);
-            particle.remove();
+      function burstAt(x, y, requestedCount) {
+        if (reduceMotion) return;
+        const maxLive = lowPower || coarse ? 8 : 14;
+        const count = Math.min(requestedCount, maxLive - particles);
+        if (count <= 0) return;
+        const glyphs = ['♥', '♡', '✦'];
+        for (let i = 0; i < count; i++) {
+          const node = document.createElement('span');
+          const angle = (Math.PI * 2 * i / count) + (Math.random() - .5) * .35;
+          const distance = 30 + Math.random() * (lowPower ? 38 : 58);
+          node.className = 'burst';
+          node.textContent = glyphs[(Math.random() * glyphs.length) | 0];
+          node.style.left = x + 'px';
+          node.style.top = y + 'px';
+          node.style.fontSize = (11 + Math.random() * 10) + 'px';
+          node.style.setProperty('--dx', Math.cos(angle) * distance + 'px');
+          node.style.setProperty('--dy', Math.sin(angle) * distance + 'px');
+          node.style.setProperty('--turn', (Math.random() * 70 - 35) + 'deg');
+          hearts.appendChild(node);
+          particles++;
+          node.addEventListener('animationend', () => {
+            particles = Math.max(0, particles - 1);
+            node.remove();
           }, { once: true });
         }
         message.classList.remove('tap-pulse');
-        if (tapFrame) window.cancelAnimationFrame(tapFrame);
-        tapFrame = window.requestAnimationFrame(() => message.classList.add('tap-pulse'));
+        if (pulseFrame) cancelAnimationFrame(pulseFrame);
+        pulseFrame = requestAnimationFrame(() => message.classList.add('tap-pulse'));
       }
 
-      function startSurprise(x, y) {
-        held = true;
+      function startLongPress() {
+        longPress = true;
         body.classList.add('surprise');
-        makeBurst(x, y, 22);
-        window.clearTimeout(waveTimer);
-        waveTimer = window.setTimeout(() => body.classList.remove('surprise'), 4600);
+        if (pressPosition) burstAt(pressPosition.x, pressPosition.y, lowPower ? 8 : 14);
+        window.setTimeout(() => body.classList.remove('surprise'), 2600);
       }
 
       document.addEventListener('pointerdown', (event) => {
-        if (event.target.closest('.mode') || !event.isPrimary) return;
-        held = false;
-        holdTimer = window.setTimeout(() => startSurprise(event.clientX, event.clientY), 520);
+        if (!event.isPrimary || event.target.closest('.control')) return;
+        longPress = false;
+        pressPosition = { x: event.clientX, y: event.clientY };
+        pressTimer = window.setTimeout(startLongPress, 520);
       }, { passive: true });
 
       document.addEventListener('pointerup', (event) => {
-        window.clearTimeout(holdTimer);
-        if (!event.target.closest('.mode') && !held) makeBurst(event.clientX, event.clientY, 8);
+        window.clearTimeout(pressTimer);
+        if (event.target.closest('.control')) return;
+        if (!longPress) burstAt(event.clientX, event.clientY, lowPower || coarse ? 4 : 7);
+        pressPosition = null;
       }, { passive: true });
 
-      document.addEventListener('pointercancel', () => window.clearTimeout(holdTimer), { passive: true });
-
-      document.addEventListener('pointermove', (event) => {
-        if (event.pointerType === 'mouse' && event.buttons === 0) return;
-        const now = performance.now();
-        const trailLimit = economy ? 10 : 18;
-        const trailDelay = economy ? 160 : 115;
-        if (now - lastTrail < trailDelay || particles.size >= trailLimit) return;
-        lastTrail = now;
-        const trail = document.createElement('span');
-        trail.className = 'burst';
-        trail.textContent = Math.random() > .5 ? '♡' : '·';
-        trail.style.left = event.clientX + 'px';
-        trail.style.top = event.clientY + 'px';
-        trail.style.fontSize = '13px';
-        trail.style.setProperty('--dx', (Math.random() * 24 - 12) + 'px');
-        trail.style.setProperty('--dy', (-22 - Math.random() * 24) + 'px');
-        trail.style.setProperty('--turn', (Math.random() * 40 - 20) + 'deg');
-        hearts.appendChild(trail);
-        particles.add(trail);
-        trail.addEventListener('animationend', () => {
-          particles.delete(trail);
-          trail.remove();
-        }, { once: true });
+      document.addEventListener('pointercancel', () => {
+        window.clearTimeout(pressTimer);
+        pressPosition = null;
+        longPress = false;
       }, { passive: true });
+
+      pause.addEventListener('click', () => {
+        const stopped = body.classList.toggle('paused');
+        pause.textContent = stopped ? '▶' : 'Ⅱ';
+        pause.setAttribute('aria-label', stopped ? 'animasyonları başlat' : 'animasyonları durdur');
+        pause.title = stopped ? 'animasyonları başlat' : 'animasyonları durdur';
+      });
 
       document.addEventListener('visibilitychange', () => {
         body.classList.toggle('paused', document.hidden);
       });
-      window.addEventListener('pagehide', () => body.classList.add('paused'), { once: true });
-      window.addEventListener('pageshow', () => body.classList.remove('paused'));
     })();
   </script>
   <style>
-    h1.tap-pulse { animation: tapPulse .42s ease-out; }
-    @keyframes tapPulse { 0% { transform: scale(1); } 42% { transform: scale(1.055); } 100% { transform: scale(1); } }
+    h1.tap-pulse { animation: tapPulse .38s ease-out; }
+    @keyframes tapPulse { 0% { transform: scale(1); } 42% { transform: scale(1.035); } 100% { transform: scale(1); } }
   </style>
 </body>
 </html>

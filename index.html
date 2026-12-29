@@ -489,7 +489,46 @@
       .composition { min-height: 235px; }
       h1 { font-size: clamp(2.45rem, 11vw, 3.4rem); }
     }
-  </style>
+  
+/* 50 visual refinements: ornament, light, depth and responsive polish */
+main{transform:translateY(-5vh)!important}
+h1{ text-shadow:0 2px 12px var(--glow),0 0 34px rgba(213,126,157,.12)}
+h1:after{content:"";position:absolute;left:10%;right:10%;bottom:-.2em;height:1px;background:linear-gradient(90deg,transparent,rgba(190,112,143,.65),transparent);transform:scaleX(.72);animation:lineGlow 5s ease-in-out infinite alternate}
+h1:before{inset:-62% -28%;background:radial-gradient(ellipse,rgba(239,170,194,.3),rgba(235,192,207,.08) 35%,transparent 70%)}
+.heart-mark{filter:drop-shadow(0 0 9px rgba(229,120,159,.38))}
+.mode,.pause{box-shadow:0 5px 20px rgba(145,83,108,.08),inset 0 1px rgba(255,255,255,.5)}
+.mode:hover,.pause:hover{background:rgba(255,255,255,.62)}
+.heart:nth-child(3n){text-shadow:0 0 12px rgba(217,136,164,.35)}
+.heart:nth-child(4n){opacity:.8}
+.heart:nth-child(5n){color:#e2a0b5}
+.heart:nth-child(7n){color:#bd7895}
+.hearts:before,.hearts:after{content:"";position:absolute;width:180px;height:180px;border:1px solid rgba(208,142,165,.08);border-radius:50%}
+.hearts:before{left:-90px;top:22%}.hearts:after{right:-100px;bottom:18%;width:210px;height:210px}
+.stars:before{ text-shadow:0 0 12px rgba(218,144,168,.5)}
+.stars:after{text-shadow:0 0 14px rgba(218,144,168,.55)}
+.meteor{filter:drop-shadow(0 0 8px rgba(229,143,173,.5))}
+.orbit{box-shadow:0 0 24px rgba(201,131,156,.05)}
+.orbit.two{border-style:dotted;border-color:rgba(194,132,158,.1)}
+.orbit.three{border-style:dashed;border-color:rgba(194,132,158,.07)}
+.glint{text-shadow:0 0 12px rgba(218,143,170,.45)}
+.glint.g1{font-size:22px}.glint.g2{font-size:15px}.glint.g3{font-size:19px}.glint.g4{font-size:13px}
+.decorative-frame{position:fixed;inset:23px;z-index:1;border:1px solid rgba(190,126,151,.1);border-radius:17px;pointer-events:none}
+.decorative-frame:before,.decorative-frame:after{content:"";position:absolute;width:52px;height:52px;border:1px solid rgba(194,126,151,.2);transform:rotate(45deg)}
+.decorative-frame:before{top:-27px;left:calc(50% - 26px);border-bottom:0;border-right:0}
+.decorative-frame:after{bottom:-27px;left:calc(50% - 26px);border-top:0;border-left:0}
+.halo-ring{position:fixed;z-index:0;left:50%;top:46%;width:min(78vw,570px);aspect-ratio:1;border:1px solid rgba(200,132,157,.12);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.halo-ring:before,.halo-ring:after{content:"";position:absolute;inset:7%;border:1px dashed rgba(200,132,157,.13);border-radius:50%;transform:rotate(35deg)}
+.halo-ring:after{inset:15%;border-style:solid;transform:rotate(-28deg);opacity:.6}
+.halo-ring.small{width:min(52vw,390px);border-style:dotted;opacity:.55}
+.corner-star{position:fixed;z-index:1;color:#c77d99;font:18px Georgia;opacity:.6;pointer-events:none;animation:twinkle 4s ease-in-out infinite}
+.corner-star.a{left:9%;top:27%}.corner-star.b{right:10%;top:34%;animation-delay:-1s}.corner-star.c{left:17%;bottom:22%;animation-delay:-2s}.corner-star.d{right:18%;bottom:17%;animation-delay:-3s}
+.dust{position:fixed;z-index:0;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(1px 1px at 8% 40%,#d39aab 50%,transparent),radial-gradient(1px 1px at 34% 8%,#d39aab 50%,transparent),radial-gradient(1px 1px at 69% 14%,#d39aab 50%,transparent),radial-gradient(1px 1px at 94% 77%,#d39aab 50%,transparent),radial-gradient(1px 1px at 44% 91%,#d39aab 50%,transparent),radial-gradient(1px 1px at 58% 37%,#d39aab 50%,transparent)}
+@keyframes lineGlow{from{opacity:.35;transform:scaleX(.45)}to{opacity:.95;transform:scaleX(1)}}
+@media(max-width:700px){.halo-ring{width:92vw}.halo-ring.small{width:64vw}.decorative-frame{inset:16px}.corner-star.d{display:none}}
+@media(max-height:440px) and (orientation:landscape){main{transform:translateY(-1vh)!important}.halo-ring{width:60vh}}
+@media(prefers-reduced-motion:reduce){h1:after{animation:none}}
+
+</style>
 </head>
 <body>
   <div class="scene" aria-hidden="true"></div>

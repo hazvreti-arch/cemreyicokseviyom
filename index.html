@@ -591,6 +591,19 @@ h1:before{inset:-62% -28%;background:radial-gradient(ellipse,rgba(239,170,194,.3
   <button class="control pause" id="pause" type="button" aria-label="animasyonları durdur" title="animasyonları durdur">Ⅱ</button>
 
   <script>
+
+    /* Keep the hero fitted to the actually visible mobile viewport. */
+    main {
+      inset: auto;
+      top: var(--visible-top, 0px);
+      left: var(--visible-left, 0px);
+      width: var(--visible-width, 100%);
+      height: var(--visible-height, 100svh);
+    }
+    @supports (height: 100dvh) {
+      main { height: var(--visible-height, 100dvh); }
+    }
+
     (() => {
       const body = document.body;
       const theme = document.getElementById('theme');
@@ -608,6 +621,33 @@ h1:before{inset:-62% -28%;background:radial-gradient(ellipse,rgba(239,170,194,.3
       let longPressed = false;
       let downPoint = null;
       let pulseFrame = 0;
+
+      // VisualViewport follows mobile browser chrome, rotation and pinch zoom.
+      // Coalesce resize/scroll bursts into one layout update per animation frame.
+      let viewportFrame = 0;
+      const syncVisibleViewport = () => {
+        if (viewportFrame) return;
+        viewportFrame = requestAnimationFrame(() => {
+          viewportFrame = 0;
+          const vv = window.visualViewport;
+          const width = vv ? vv.width : document.documentElement.clientWidth;
+          const height = vv ? vv.height : window.innerHeight;
+          const left = vv ? vv.offsetLeft : 0;
+          const top = vv ? vv.offsetTop : 0;
+          const root = document.documentElement;
+          root.style.setProperty('--visible-width', Math.max(1, width) + 'px');
+          root.style.setProperty('--visible-height', Math.max(1, height) + 'px');
+          root.style.setProperty('--visible-left', left + 'px');
+          root.style.setProperty('--visible-top', top + 'px');
+        });
+      };
+      syncVisibleViewport();
+      window.addEventListener('resize', syncVisibleViewport, { passive: true });
+      window.addEventListener('orientationchange', syncVisibleViewport, { passive: true });
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', syncVisibleViewport, { passive: true });
+        window.visualViewport.addEventListener('scroll', syncVisibleViewport, { passive: true });
+      }
 
       if (lowPower) body.classList.add('economy');
 

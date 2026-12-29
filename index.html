@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f8e9ec">
   <meta name="description" content="cemreyi çok seviyorum">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23c76580' d='M16 28 3.8 15.7C-2.5 8.8 7.4-.8 15 7l1 1 1-1c7.6-7.8 17.5 1.8 11.2 8.7Z'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg transform='translate(16 16)'%3E%3Cg%3E%3CanimateTransform attributeName='transform' type='scale' values='1;1.12;1' dur='1.7s' repeatCount='indefinite'/%3E%3Cpath transform='translate(-16 -16)' fill='%23c76580' d='M16 28 3.8 15.7C-2.5 8.8 7.4-.8 15 7l1 1 1-1c7.6-7.8 17.5 1.8 11.2 8.7Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
   <title>cemreyi çok seviyorum</title>
   <style>
     :root {
@@ -153,7 +153,7 @@
       text-shadow: 0 4px 18px var(--glow);
       animation: rise var(--duration, 16s) var(--delay, 0s) linear infinite;
     }
-    .heart.depth { text-shadow: none; filter: blur(.7px); }
+    .heart.depth { text-shadow: none; opacity: .75; }
     .heart.wave {
       animation-name: rise, wavePulse;
       animation-duration: var(--duration, 18s), 30s;
@@ -222,8 +222,21 @@
       line-height: 1.2;
       letter-spacing: -.065em;
       text-wrap: balance;
-      text-shadow: 0 0 18px var(--glow), 0 0 54px var(--glow);
-      animation: textGlow 4.5s ease-in-out infinite;
+      position: relative;
+      isolation: isolate;
+      text-shadow: 0 2px 16px var(--glow);
+    }
+    h1::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: -55% -24%;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, var(--glow), transparent 68%);
+      opacity: .55;
+      transform: scale(.9);
+      animation: textGlow 4.5s ease-in-out infinite alternate;
+      pointer-events: none;
     }
     h1 .heart-mark {
       display: inline-block;
@@ -311,7 +324,7 @@
     }
     @keyframes appear { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes pulse { 0%,100% { transform: scale(.92); opacity: .85; } 50% { transform: scale(1.12); opacity: 1; } }
-    @keyframes textGlow { 0%,100% { text-shadow: 0 0 14px var(--glow), 0 0 34px var(--glow); } 50% { text-shadow: 0 0 24px var(--glow), 0 0 64px var(--glow); } }
+    @keyframes textGlow { from { opacity: .34; transform: scale(.88); } to { opacity: .82; transform: scale(1.08); } }
     @keyframes twinkle { 0%,100% { opacity: .25; transform: scale(.75) rotate(0); } 50% { opacity: .95; transform: scale(1.2) rotate(24deg); } }
     @keyframes starDrift { from { transform: translate3d(0,0,0); opacity: .55; } to { transform: translate3d(0,-8px,0); opacity: .95; } }
     @keyframes auroraMove { from { transform: translate3d(-12%,-10%,0) rotate(-12deg); opacity: .38; } to { transform: translate3d(10%,13%,0) rotate(9deg); opacity: .72; } }

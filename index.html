@@ -27,6 +27,16 @@ html,body{
   position:fixed;inset:0;width:100%;height:100%;margin:0;
   overflow:hidden;overscroll-behavior:none;scrollbar-width:none;
 }
+/* Dynamic browser chrome fallback; VisualViewport remains the precise runtime source. */
+@supports (height:100svh){
+  html,body{height:100svh}
+}
+@supports (height:100dvh){
+  html,body{height:100dvh}
+}
+@supports (overflow:clip){
+  html,body{overflow:clip}
+}
 html{background:var(--bg)}
 html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
 body{

@@ -707,8 +707,19 @@
         let pointerFrame = 0;
         let pointerX = 0;
         let pointerY = 0;
+        const resetParallax = () => {
+          const root = document.documentElement;
+          ['--frame-x', '--frame-y', '--ring-x', '--ring-y', '--heart-x', '--heart-y']
+            .forEach((property) => root.style.setProperty(property, '0px'));
+        };
         const renderParallax = () => {
           pointerFrame = 0;
+          // A preference can change while the page is open. Do not keep writing
+          // compositor transforms after reduced motion is requested or the page hides.
+          if (reduceMotion || document.hidden) {
+            resetParallax();
+            return;
+          }
           const x = pointerX;
           const y = pointerY;
           const root = document.documentElement;
@@ -720,6 +731,7 @@
           root.style.setProperty('--heart-y', (y * .52).toFixed(2) + 'px');
         };
         window.addEventListener('pointermove', (event) => {
+          if (reduceMotion || document.hidden) return;
           pointerX = (event.clientX / Math.max(1, window.innerWidth) - .5) * 7;
           pointerY = (event.clientY / Math.max(1, window.innerHeight) - .5) * 7;
           if (!pointerFrame) pointerFrame = requestAnimationFrame(renderParallax);

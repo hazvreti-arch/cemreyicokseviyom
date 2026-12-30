@@ -628,18 +628,25 @@
       // VisualViewport follows mobile browser chrome, rotation and pinch zoom.
       // Coalesce resize/scroll bursts into one layout update per animation frame.
       let viewportFrame = 0;
+      let lastViewport = '';
       const syncVisibleViewport = () => {
-        if (viewportFrame) return;
+        if (document.hidden || viewportFrame) return;
         viewportFrame = requestAnimationFrame(() => {
           viewportFrame = 0;
           const vv = window.visualViewport;
-          const width = vv ? vv.width : document.documentElement.clientWidth;
-          const height = vv ? vv.height : (window.innerHeight || document.documentElement.clientHeight);
-          const left = vv ? vv.offsetLeft : 0;
-          const top = vv ? vv.offsetTop : 0;
+          const round = (value) => Math.round(value * 100) / 100;
+          const width = Math.max(1, round(vv ? vv.width : document.documentElement.clientWidth));
+          const height = Math.max(1, round(vv ? vv.height : (window.innerHeight || document.documentElement.clientHeight)));
+          const left = round(vv ? vv.offsetLeft : 0);
+          const top = round(vv ? vv.offsetTop : 0);
+          const nextViewport = [width, height, left, top].join('|');
+          // VisualViewport can emit frequent scroll events while zooming. Avoid
+          // invalidating styles when its effective geometry has not changed.
+          if (nextViewport === lastViewport) return;
+          lastViewport = nextViewport;
           const root = document.documentElement;
-          root.style.setProperty('--visible-width', Math.max(1, width) + 'px');
-          root.style.setProperty('--visible-height', Math.max(1, height) + 'px');
+          root.style.setProperty('--visible-width', width + 'px');
+          root.style.setProperty('--visible-height', height + 'px');
           root.style.setProperty('--visible-left', left + 'px');
           root.style.setProperty('--visible-top', top + 'px');
         });
@@ -678,7 +685,12 @@
         }
         syncMotionState();
       };
-      motionPreference.addEventListener('change', syncMotionPreference);
+      if (typeof motionPreference.addEventListener === 'function') {
+        motionPreference.addEventListener('change', syncMotionPreference);
+      } else if (typeof motionPreference.addListener === 'function') {
+        // Safari versions before MediaQueryList EventTarget support.
+        motionPreference.addListener(syncMotionPreference);
+      }
       syncMotionPreference();
       pause.addEventListener('click', () => {
         userPaused = !userPaused;
@@ -787,9 +799,19 @@
         longPressed = false;
       }, { passive: true });
 
-      document.addEventListener('visibilitychange', syncMotionState);
-      window.addEventListener('pagehide', syncMotionState);
-      window.addEventListener('pageshow', syncMotionState);
+      document.addEventListener('visibilitychange', () => {
+        syncMotionState();
+        if (!document.hidden) syncVisibleViewport();
+      });
+      window.addEventListener('pagehide', () => {
+        if (viewportFrame) cancelAnimationFrame(viewportFrame);
+        viewportFrame = 0;
+        syncMotionState();
+      });
+      window.addEventListener('pageshow', () => {
+        syncVisibleViewport();
+        syncMotionState();
+      });
     })();
   </script>
   <style>

@@ -589,7 +589,7 @@ body.economy .stage:before{animation-play-state:paused}
 <div class="copy" id="copy"><h1 id="message"><span class="first">cemreyi</span><span class="second">çok seviyorum <i class="heart-icon" aria-hidden="true">♥</i></span></h1></div>
 </div>
 </main>
-<button class="control pause" id="pause" type="button" aria-label="animasyonları durdur" aria-pressed="false" title="animasyonları durdur">Ⅱ</button>
+<button class="control pause" id="pause" type="button" aria-label="animasyon hareketini aç veya kapat" aria-pressed="false" title="animasyon hareketini aç veya kapat">Ⅱ</button>
 <canvas class="burst-layer" id="bursts" aria-hidden="true"></canvas>
 <script>
 (()=>{
@@ -643,9 +643,9 @@ const resetParallax=()=>{
 };
 pause.addEventListener('click',()=>{
  userPaused=!userPaused;syncMotion();pause.textContent=userPaused?'▶':'Ⅱ';
- pause.setAttribute('aria-label',userPaused?'animasyonları başlat':'animasyonları durdur');
+ pause.setAttribute('aria-label','animasyon hareketini aç veya kapat');
  pause.setAttribute('aria-pressed',String(userPaused));
- pause.setAttribute('title',userPaused?'animasyonları başlat':'animasyonları durdur');
+ pause.setAttribute('title','animasyon hareketini aç veya kapat');
 
 });
 const drawEffects=now=>{

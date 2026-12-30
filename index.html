@@ -58,6 +58,7 @@
 
     .backdrop {
       z-index: -3;
+      transition: background .6s ease;
       background:
         radial-gradient(ellipse at 12% 14%, rgba(255,255,255,.94), transparent 34%),
         radial-gradient(ellipse at 86% 18%, rgba(235,185,205,.38), transparent 33%),
@@ -474,7 +475,7 @@
   </main>
 
   <button class="control theme" id="theme" type="button" aria-label="gece moduna geç" title="gece modu">☾</button>
-  <button class="control pause" id="pause" type="button" aria-label="animasyonları durdur" aria-pressed="false" title="animasyonları durdur">Ⅱ</button>
+  <button class="control pause" id="pause" type="button" aria-label="animasyonları durdur" title="animasyonları durdur">Ⅱ</button>
 
   <script>
     (() => {
@@ -538,7 +539,6 @@
         pause.textContent = userPaused ? '▶' : 'Ⅱ';
         pause.title = userPaused ? 'animasyonları başlat' : 'animasyonları durdur';
         pause.setAttribute('aria-label', userPaused ? 'animasyonları başlat' : 'animasyonları durdur');
-        pause.setAttribute('aria-pressed', String(userPaused));
       });
       document.addEventListener('visibilitychange', () => {
         syncMotion();

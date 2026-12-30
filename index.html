@@ -612,7 +612,8 @@ h1:before{inset:-62% -28%;background:radial-gradient(ellipse,rgba(239,170,194,.3
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
       const coarse = window.matchMedia('(pointer: coarse)').matches;
-      const lowPower = Boolean(connection && connection.saveData)
+      const lowPower = coarse
+        || Boolean(connection && connection.saveData)
         || (navigator.deviceMemory && navigator.deviceMemory <= 4)
         || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
       let liveParticles = 0;
@@ -730,10 +731,20 @@ h1:before{inset:-62% -28%;background:radial-gradient(ellipse,rgba(239,170,194,.3
     })();
   </script>
   <style>
-    body.economy .petals, body.economy .meteor.alt, body.economy .ring-three { display: none; }
-    body.economy .heart:nth-of-type(n+7) { display: none; }
-    body.economy .aurora::after { display: none; }
-    body.economy .stars, body.economy .ring, body.economy .heart-outline { animation: none; }
+    body.economy .petals,
+    body.economy .meteor,
+    body.economy .ring-three { display: none; }
+    body.economy .heart:nth-of-type(n+5) { display: none; }
+    body.economy .aurora::before,
+    body.economy .aurora::after,
+    body.economy .heart-aura,
+    body.economy .heart-outline,
+    body.economy .ring,
+    body.economy .halo,
+    body.economy .spark,
+    body.economy .stars::before,
+    body.economy .stars::after { animation: none; }
+    body.economy .control { backdrop-filter: none; -webkit-backdrop-filter: none; }
     h1.tap-pulse { animation: tapPulse .38s ease-out; }
     @keyframes tapPulse { 0% { transform: scale(1); } 42% { transform: scale(1.04); } 100% { transform: scale(1); } }
   </style>

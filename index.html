@@ -649,7 +649,7 @@ pause.addEventListener('click',()=>{
 });
 const drawEffects=now=>{
  effectFrame=0;
- if(!burstContext||document.hidden||reduced||userPaused){clearEffects();return}
+ if(!burstContext||document.hidden||!pageActive||reduced||userPaused){clearEffects();return}
  const dt=lastEffectFrame?Math.min(32,Math.max(0,now-lastEffectFrame)):16.67;
  lastEffectFrame=now;
  const ctx=burstContext;
@@ -685,7 +685,7 @@ const drawEffects=now=>{
  else{ctx.clearRect(0,0,canvasWidth,canvasHeight);lastEffectFrame=0}
 };
 const createBurst=(x,y)=>{
- if(reduced||document.hidden||userPaused||!burstContext)return;
+ if(reduced||document.hidden||!pageActive||userPaused||!burstContext)return;
  const now=performance.now(),small=coarse.matches||lowPower;
  effects.push({kind:'ring',x,y,start:now,life:610});
  const count=small?3:5,glyphs=['♥','♡','✦','✧'];
@@ -704,11 +704,11 @@ const createBurst=(x,y)=>{
  if(!effectFrame)effectFrame=requestAnimationFrame(drawEffects);
 };
 document.addEventListener('pointerdown',event=>{
- if(event.button===0&&!reduced&&!document.hidden&&!event.target.closest('.control'))createBurst(event.clientX,event.clientY);
+ if(event.button===0&&!reduced&&!document.hidden&&pageActive&&!event.target.closest('.control'))createBurst(event.clientX,event.clientY);
 },{passive:true});
 const finePointer=matchMedia('(pointer: fine)');
 const renderTilt=()=>{
- pointerFrame=0;if(reduced||document.hidden||lowPower){resetParallax();return}
+ pointerFrame=0;if(reduced||document.hidden||!pageActive||lowPower){resetParallax();return}
  root.style.setProperty('--copy-x',(pointerX*.45).toFixed(2)+'px');
  root.style.setProperty('--copy-y',(pointerY*.45).toFixed(2)+'px');
  root.style.setProperty('--heart-x',(pointerX*-.5).toFixed(2)+'px');
@@ -716,7 +716,7 @@ const renderTilt=()=>{
 };
 if(finePointer.matches&&!lowPower){
  addEventListener('pointermove',event=>{
-  if(reduced||document.hidden)return;
+  if(reduced||document.hidden||!pageActive)return;
   pointerX=(event.clientX/Math.max(1,innerWidth)-.5)*8;
   pointerY=(event.clientY/Math.max(1,innerHeight)-.5)*8;
   if(!pointerFrame)pointerFrame=requestAnimationFrame(renderTilt);

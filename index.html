@@ -299,12 +299,12 @@ body.motion-reduced .pause{display:none}
  background:radial-gradient(ellipse,rgba(111,99,201,.2),rgba(224,92,147,.075) 47%,transparent 74%);
 }
 .stars{opacity:.92;animation:star-glimmer 11s ease-in-out 1.2s infinite alternate}
-.star-map{opacity:.43;filter:drop-shadow(0 0 5px rgba(255,147,190,.18));animation:map-drift 46s ease-in-out infinite alternate}
+.star-map{opacity:.43;animation:map-drift 46s ease-in-out infinite alternate}
 .star-map path{stroke:rgba(255,183,212,.5)}
 .stage:before{
  inset:5% 8%;
  background:radial-gradient(ellipse,rgba(245,61,132,.21),rgba(123,67,156,.105) 43%,transparent 73%);
- filter:blur(5px);
+ 
 }
 .stage:after{
  inset:18% 15%;
@@ -326,7 +326,7 @@ body.motion-reduced .pause{display:none}
   radial-gradient(circle at 50% 49%,rgba(255,151,190,.12),transparent 25%),
   radial-gradient(circle,rgba(255,78,144,.15),rgba(160,81,170,.075) 42%,transparent 72%);
 }
-.heart-markup{opacity:.43;filter:drop-shadow(0 0 17px rgba(255,100,157,.16))}
+.heart-markup{opacity:.43;}
 .heart-markup .stroke{stroke-width:1.9}
 .moon-sigil{
  position:absolute;z-index:3;top:13.5%;left:50%;transform:translateX(-50%);
@@ -337,7 +337,7 @@ body.motion-reduced .pause{display:none}
 .moon-sigil:before{
  content:"";position:absolute;z-index:-1;inset:-13px;border-radius:50%;
  background:radial-gradient(circle,rgba(255,149,188,.2),transparent 70%);
- filter:blur(7px);
+ 
 }
 h1{
  font-size:var(--headline-size);
@@ -426,7 +426,7 @@ h1 .first,h1 .second{font-size:1em;line-height:inherit}
  overflow:visible;pointer-events:none;
  transform:translate(-50%,-50%);
  opacity:.82;
- filter:drop-shadow(0 0 22px rgba(221,119,179,.16));
+ background:radial-gradient(circle,rgba(221,119,179,.09),transparent 70%);border-radius:50%;
  animation:world-aura 9s ease-in-out infinite;
 }
 .world-globe .globe-spin{transform-origin:210px 210px;animation:world-turn 150s linear infinite}
@@ -481,6 +481,19 @@ main{padding-left:max(12px,var(--safe-l));padding-right:max(12px,var(--safe-r))}
 @media(prefers-reduced-motion:reduce){
  .world-globe,.world-globe .globe-spin,.nebula:before,.star-map,.stars,.seal,.stage:before{animation:none!important}
 }
+/* touch devices: keep the globe as the single ambient motion */
+@media(max-width:700px),(pointer:coarse){
+ .world-globe{animation:none;opacity:.84}
+ .world-globe .globe-spin{animation-duration:240s}
+ .stars,.star-map,.seal,.stage:before,.moon-sigil,.float,.heart-icon{animation:none!important}
+ .stars{opacity:.9}
+ .seal{opacity:.7}
+ .stage:before{opacity:.72}
+ .moon-sigil{opacity:.82}
+ .float{display:none}
+ .spark{animation:none;opacity:.78}
+ .grain{opacity:.045}
+}
 body.economy .world-globe .globe-spin,
 body.economy .nebula:before,
 body.economy .stars,
@@ -526,11 +539,7 @@ body.economy .stage:before{animation-play-state:paused}
   <stop offset="1" stop-color="#ff8fbd" stop-opacity="0"/>
  </radialGradient>
  <clipPath id="worldClip"><circle cx="210" cy="210" r="174"/></clipPath>
- <filter id="worldBlur" x="-35%" y="-35%" width="170%" height="170%">
-  <feGaussianBlur stdDeviation="12"/>
- </filter>
-</defs>
-<circle cx="210" cy="210" r="190" fill="#f58bb8" opacity=".09" filter="url(#worldBlur)"/>
+ </defs>
 <circle cx="210" cy="210" r="180" fill="url(#worldOcean)" stroke="#ffd8e8" stroke-opacity=".58" stroke-width="1.35"/>
 <g clip-path="url(#worldClip)">
  <circle cx="210" cy="210" r="174" fill="url(#worldLight)"/>
@@ -686,7 +695,7 @@ const createBurst=(x,y)=>{
    color:i%3===0?'#ffe0b7':i%3===1?'#ff9abd':'#d7c0ff'
   });
  }
- const maxEffects=150;
+ const maxEffects=small?24:72;
  if(effects.length>maxEffects)effects.splice(0,effects.length-maxEffects);
  if(!effectFrame)effectFrame=requestAnimationFrame(drawEffects);
 };

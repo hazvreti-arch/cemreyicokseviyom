@@ -415,6 +415,42 @@ h1 .first,h1 .second{font-size:1em;line-height:inherit}
  .frame:after{inset:-7px 13%}
 }
 
+
+/* world globe concept */
+.orbit{display:none}
+.frame{z-index:0;inset:8% 8%;border-color:rgba(255,204,224,.17);box-shadow:0 0 42px rgba(236,92,152,.045),inset 0 0 52px rgba(255,116,166,.025)}
+.seal{z-index:0;width:min(70vw,410px);opacity:.7}
+.world-globe{
+ position:absolute;z-index:1;left:50%;top:50%;
+ width:min(84vw,460px);height:auto;max-height:82%;
+ overflow:visible;pointer-events:none;
+ transform:translate(-50%,-50%);
+ opacity:.82;
+ filter:drop-shadow(0 0 22px rgba(221,119,179,.16));
+ animation:world-aura 9s ease-in-out infinite;
+}
+.world-globe .globe-spin{transform-origin:210px 210px;animation:world-turn 150s linear infinite}
+.heart-markup{z-index:2;opacity:.24;filter:drop-shadow(0 0 14px rgba(255,100,157,.12))}
+.moon-sigil,.corner,.spark{z-index:4}
+.copy{z-index:5}
+@keyframes world-turn{to{transform:rotate(360deg)}}
+@keyframes world-aura{0%,100%{opacity:.74}50%{opacity:.9}}
+@media(max-width:700px),(pointer:coarse){
+ .world-globe{width:min(84vw,390px);max-height:78%}
+ .frame{inset:10% 10%}
+ .heart-markup{width:73vw;opacity:.22}
+}
+@media(max-width:480px){
+ .world-globe{width:min(82vw,360px);max-height:76%}
+ .frame{inset:11% 11%}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .world-globe{width:min(52vh,300px);max-height:78%}
+}
+@media(prefers-reduced-motion:reduce){
+ .world-globe,.world-globe .globe-spin{animation:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -435,9 +471,59 @@ h1 .first,h1 .second{font-size:1em;line-height:inherit}
 <main id="stage">
 <div class="stage" id="composition">
 <div class="frame" aria-hidden="true"></div>
-<div class="orbit one" aria-hidden="true"></div>
-<div class="orbit two" aria-hidden="true"></div>
-<div class="orbit three" aria-hidden="true"></div>
+<svg class="world-globe" viewBox="0 0 420 420" aria-hidden="true">
+<defs>
+ <radialGradient id="worldOcean" cx="32%" cy="25%" r="78%">
+  <stop offset="0" stop-color="#805276" stop-opacity=".94"/>
+  <stop offset=".48" stop-color="#34305d" stop-opacity=".96"/>
+  <stop offset="1" stop-color="#11101f"/>
+ </radialGradient>
+ <linearGradient id="worldLand" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#ffd0df" stop-opacity=".78"/>
+  <stop offset=".52" stop-color="#c49bd6" stop-opacity=".68"/>
+  <stop offset="1" stop-color="#e7c49e" stop-opacity=".58"/>
+ </linearGradient>
+ <radialGradient id="worldLight" cx="30%" cy="20%" r="75%">
+  <stop offset="0" stop-color="#fff0f6" stop-opacity=".5"/>
+  <stop offset=".42" stop-color="#ff9fc4" stop-opacity=".12"/>
+  <stop offset="1" stop-color="#ff8fbd" stop-opacity="0"/>
+ </radialGradient>
+ <clipPath id="worldClip"><circle cx="210" cy="210" r="174"/></clipPath>
+ <filter id="worldBlur" x="-35%" y="-35%" width="170%" height="170%">
+  <feGaussianBlur stdDeviation="12"/>
+ </filter>
+</defs>
+<circle cx="210" cy="210" r="190" fill="#f58bb8" opacity=".09" filter="url(#worldBlur)"/>
+<circle cx="210" cy="210" r="180" fill="url(#worldOcean)" stroke="#ffd8e8" stroke-opacity=".58" stroke-width="1.35"/>
+<g clip-path="url(#worldClip)">
+ <circle cx="210" cy="210" r="174" fill="url(#worldLight)"/>
+ <g class="globe-spin">
+  <g fill="none" stroke="#e7d3f5" stroke-opacity=".25" stroke-width="1">
+   <ellipse cx="210" cy="210" rx="164" ry="54"/>
+   <ellipse cx="210" cy="210" rx="174" ry="102"/>
+   <ellipse cx="210" cy="210" rx="55" ry="174"/>
+   <ellipse cx="210" cy="210" rx="112" ry="174"/>
+   <path d="M38 210H382M55 145Q210 203 365 145M55 275Q210 217 365 275"/>
+  </g>
+  <g fill="url(#worldLand)" stroke="#ffe3ed" stroke-opacity=".36" stroke-width="1.1" stroke-linejoin="round">
+   <path d="M78 119 91 99 111 88 132 91 145 103 160 106 169 121 157 136 145 141 139 158 124 166 115 184 100 177 91 160 78 151 70 135Z"/>
+   <path d="M130 181 146 188 157 204 155 224 147 244 149 263 138 286 128 314 116 294 111 273 103 253 107 230 99 211 108 194Z"/>
+   <path d="M178 111 194 95 217 88 238 94 255 88 270 99 287 99 304 111 326 119 344 137 334 151 313 151 301 164 281 159 267 174 249 169 235 181 216 173 202 157 187 153 174 136Z"/>
+   <path d="M218 169 235 160 251 168 261 185 258 202 249 220 247 240 236 258 226 281 214 270 207 250 199 231 195 211 201 193Z"/>
+   <path d="M285 264 302 256 322 262 333 276 325 291 308 298 291 289 280 277Z"/>
+   <path d="M158 78 164 72 171 77 168 86Z"/>
+   <path d="M353 181 361 177 366 184 360 191Z"/>
+  </g>
+  <g fill="none" stroke="#fff0f6" stroke-opacity=".22" stroke-width=".8">
+   <path d="M81 130Q119 145 151 119M112 256Q136 245 151 218M188 122Q246 140 321 127M205 215Q232 226 254 198"/>
+  </g>
+ </g>
+</g>
+<circle cx="210" cy="210" r="180" fill="none" stroke="#fff1f6" stroke-opacity=".28" stroke-width="1"/>
+<path d="M82 110A172 172 0 0 1 236 42" fill="none" stroke="#fff5fa" stroke-opacity=".34" stroke-width="2" stroke-linecap="round"/>
+<circle cx="87" cy="111" r="3.2" fill="#ffe8ef"/>
+<circle cx="337" cy="296" r="3" fill="#f4d49f"/>
+</svg>
 <div class="seal" aria-hidden="true"></div>
 <span class="moon-sigil" aria-hidden="true">☾</span>
 <svg class="heart-markup" viewBox="0 0 420 380" aria-hidden="true">

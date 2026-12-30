@@ -979,25 +979,7 @@ body.night h1::after {
 }
 </style>
 
-  <style>
-    /* Keep the whole composition and both controls inside the *visual* viewport.
-       Mobile browser chrome can resize it without changing the layout viewport. */
-    main {
-      inset: auto;
-      left: var(--visible-left, 0px);
-      top: var(--visible-top, 0px);
-      width: var(--visible-width, 100vw);
-      height: var(--visible-height, 100svh);
-    }
-    .theme {
-      top: calc(var(--visible-top, 0px) + max(16px, env(safe-area-inset-top)));
-      right: calc(100vw - var(--visible-left, 0px) - var(--visible-width, 100vw) + max(16px, env(safe-area-inset-right)));
-    }
-    .pause {
-      bottom: calc(100svh - var(--visible-top, 0px) - var(--visible-height, 100svh) + max(16px, env(safe-area-inset-bottom)));
-      right: calc(100vw - var(--visible-left, 0px) - var(--visible-width, 100vw) + max(16px, env(safe-area-inset-right)));
-    }
-  </style>
+
 
   <style>
     /* Reduced-motion is also handled when the OS preference changes mid-session. */

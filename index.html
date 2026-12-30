@@ -451,6 +451,43 @@ h1 .first,h1 .second{font-size:1em;line-height:inherit}
  .world-globe,.world-globe .globe-spin{animation:none!important}
 }
 
+
+/* viewport-safe composition and lighter mobile motion */
+body{user-select:auto}
+main{padding-left:max(12px,var(--safe-l));padding-right:max(12px,var(--safe-r))}
+.stage{width:min(100%,1040px);min-width:0}
+.copy{min-width:0;padding-left:0;padding-right:0}
+.control{width:44px;height:44px}
+@media(max-width:700px),(pointer:coarse){
+ .stage{width:100%;transform:none}
+ .world-globe{width:min(100%,390px);max-height:78%}
+ .heart-markup{width:min(73vw,390px);max-width:100%}
+ .frame{inset:10% 5%}
+ .star-map{animation:none}
+ .world-globe .globe-spin{animation-duration:240s}
+ .nebula:before{animation-duration:60s}
+}
+@media(max-width:480px){
+ .stage{width:100%;height:min(66svh,calc(var(--visual-height,100svh) - 72px),450px);min-height:min(210px,calc(var(--visual-height,100svh) - 72px))}
+ .world-globe{width:min(100%,360px);max-height:76%}
+ .frame{inset:11% 6%}
+ .copy{padding-inline:0}
+}
+@media(max-height:520px) and (orientation:landscape){
+ main{padding-left:max(12px,var(--safe-l));padding-right:max(12px,var(--safe-r))}
+ .stage{width:min(100%,900px);height:min(82svh,calc(var(--visual-height,100svh) - 50px));min-height:min(178px,calc(var(--visual-height,100svh) - 50px))}
+ .world-globe{width:min(52vh,300px);max-height:78%}
+}
+@media(prefers-reduced-motion:reduce){
+ .world-globe,.world-globe .globe-spin,.nebula:before,.star-map,.stars,.seal,.stage:before{animation:none!important}
+}
+body.economy .world-globe .globe-spin,
+body.economy .nebula:before,
+body.economy .stars,
+body.economy .star-map,
+body.economy .seal,
+body.economy .stage:before{animation-play-state:paused}
+
 </style>
 </head>
 <body>

@@ -574,6 +574,12 @@
       left: var(--visible-left, 0px);
       width: var(--visible-width, 100%);
       height: var(--visible-height, 100svh);
+      min-height: 0;
+      padding:
+        max(clamp(12px, 5svh, 58px), env(safe-area-inset-top))
+        max(16px, env(safe-area-inset-right))
+        max(clamp(12px, 5svh, 58px), env(safe-area-inset-bottom))
+        max(16px, env(safe-area-inset-left));
     }
     @supports (height: 100dvh) {
       main { height: var(--visible-height, 100dvh); }

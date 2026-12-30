@@ -659,11 +659,17 @@ h1:before{inset:-62% -28%;background:radial-gradient(ellipse,rgba(239,170,194,.3
         document.querySelector('meta[name="theme-color"]').content = night ? '#17101d' : '#f8eaf0';
       });
 
+      let userPaused = false;
+      const syncMotionState = () => {
+        body.classList.toggle('paused', userPaused || document.hidden);
+      };
       pause.addEventListener('click', () => {
-        const stopped = body.classList.toggle('paused');
-        pause.textContent = stopped ? '▶' : 'Ⅱ';
-        pause.title = stopped ? 'animasyonları başlat' : 'animasyonları durdur';
-        pause.setAttribute('aria-label', stopped ? 'animasyonları başlat' : 'animasyonları durdur');
+        userPaused = !userPaused;
+        syncMotionState();
+        pause.textContent = userPaused ? '▶' : 'Ⅱ';
+        pause.title = userPaused ? 'animasyonları başlat' : 'animasyonları durdur';
+        pause.setAttribute('aria-label', userPaused ? 'animasyonları başlat' : 'animasyonları durdur');
+        pause.setAttribute('aria-pressed', String(userPaused));
       });
 
       if (reduceMotion) return;
@@ -721,13 +727,9 @@ h1:before{inset:-62% -28%;background:radial-gradient(ellipse,rgba(239,170,194,.3
         longPressed = false;
       }, { passive: true });
 
-      document.addEventListener('visibilitychange', () => {
-        body.classList.toggle('paused', document.hidden);
-      });
-      window.addEventListener('pagehide', () => body.classList.add('paused'));
-      window.addEventListener('pageshow', () => {
-        if (!document.hidden) body.classList.remove('paused');
-      });
+      document.addEventListener('visibilitychange', syncMotionState);
+      window.addEventListener('pagehide', syncMotionState);
+      window.addEventListener('pageshow', syncMotionState);
     })();
   </script>
   <style>

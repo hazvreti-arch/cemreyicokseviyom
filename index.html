@@ -397,34 +397,22 @@ h1 .first,h1 .second{font-size:1em;line-height:inherit}
 }
 
 
-/* mobile orbit balance */
+/* mobile scene alignment: one shared left offset and balanced orbital geometry */
 @media(max-width:700px),(pointer:coarse){
+ .stage{transform:translate3d(clamp(-30px,-4vw,-16px),0,0)}
  .orbit{left:50%;top:50%}
  .orbit.one{width:88%;height:44%;transform:translate(-50%,-50%) rotate(-18deg)}
- .orbit.two{width:70%;height:82%;transform:translate(-50%,-50%) rotate(26deg)}
+ .orbit.two{width:68%;height:80%;transform:translate(-50%,-50%) rotate(26deg)}
  .orbit.three{width:88%;height:32%;transform:translate(-50%,-50%) rotate(9deg)}
-}
-@media(max-width:480px){
- .orbit.one{width:84%;height:42%}
- .orbit.two{width:64%;height:76%}
- .orbit.three{width:84%;height:30%}
-}
-
-
-/* mobile orbit balance v2: keep the full frame inside the viewport */
-@media(max-width:700px),(pointer:coarse){
  .frame{inset:10% 10%}
  .frame:after{inset:-8px 12%}
- .orbit.one{width:80%;height:42%}
- .orbit.two{width:62%;height:74%}
- .orbit.three{width:80%;height:30%}
 }
 @media(max-width:480px){
+ .orbit.one{width:88%;height:42%}
+ .orbit.two{width:66%;height:76%}
+ .orbit.three{width:88%;height:30%}
  .frame{inset:11% 11%}
  .frame:after{inset:-7px 13%}
- .orbit.one{width:78%;height:40%}
- .orbit.two{width:60%;height:72%}
- .orbit.three{width:78%;height:28%}
 }
 
 </style>

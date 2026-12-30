@@ -537,7 +537,6 @@
 
   <main>
     <section class="composition" aria-label="cemreyi çok seviyorum">
-      <div class="celestial-ring" aria-hidden="true"></div>
       <div class="frame" aria-hidden="true"></div>
       <div class="ring" aria-hidden="true"><i class="ring-dot"></i></div>
       <div class="ring ring-two" aria-hidden="true"><i class="ring-dot"></i></div>
@@ -611,7 +610,8 @@
       const pause = document.getElementById('pause');
       const field = document.getElementById('hearts');
       const message = document.getElementById('message');
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let reduceMotion = motionPreference.matches;
       const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
       const coarse = window.matchMedia('(pointer: coarse)').matches;
       // Touch screens are not automatically low-power. Keep the full visual scene
@@ -664,8 +664,22 @@
 
       let userPaused = false;
       const syncMotionState = () => {
-        body.classList.toggle('paused', userPaused || document.hidden);
+        body.classList.toggle('paused', userPaused || document.hidden || reduceMotion);
       };
+      const syncMotionPreference = () => {
+        reduceMotion = motionPreference.matches;
+        body.classList.toggle('motion-reduced', reduceMotion);
+        if (reduceMotion) {
+          clearTimeout(pressTimer);
+          downPoint = null;
+          longPressed = false;
+          field.querySelectorAll('.burst').forEach((item) => item.remove());
+          liveParticles = 0;
+        }
+        syncMotionState();
+      };
+      motionPreference.addEventListener('change', syncMotionPreference);
+      syncMotionPreference();
       pause.addEventListener('click', () => {
         userPaused = !userPaused;
         syncMotionState();
@@ -705,9 +719,8 @@
         }, { passive: true });
       }
 
-      if (reduceMotion) return;
-
       function burstAt(x, y, requested) {
+        if (reduceMotion || document.hidden) return;
         const cap = coarse || lowPower ? 7 : 12;
         const count = Math.max(0, Math.min(requested, cap - liveParticles));
         const glyphs = ['♥', '♡', '✦'];
@@ -736,7 +749,7 @@
       }
 
       document.addEventListener('pointerdown', (event) => {
-        if (!event.isPrimary || event.target.closest('.control')) return;
+        if (reduceMotion || document.hidden || !event.isPrimary || event.target.closest('.control')) return;
         longPressed = false;
         downPoint = { x: event.clientX, y: event.clientY };
         pressTimer = window.setTimeout(() => {
@@ -759,7 +772,11 @@
 
       document.addEventListener('pointerup', (event) => {
         clearTimeout(pressTimer);
-        if (event.target.closest('.control')) return;
+        if (reduceMotion || document.hidden || event.target.closest('.control')) {
+          downPoint = null;
+          longPressed = false;
+          return;
+        }
         if (!longPressed) burstAt(event.clientX, event.clientY, coarse ? 4 : 7);
         downPoint = null;
       }, { passive: true });
@@ -961,5 +978,14 @@ body.night h1::after {
   .frame, .ring, .heart-outline { transition: none !important; }
 }
 </style>
+
+  <style>
+    /* Reduced-motion is also handled when the OS preference changes mid-session. */
+    body.motion-reduced .pause { display: none; }
+    body.motion-reduced .burst { display: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .pause { display: none; }
+    }
+  </style>
 </body>
 </html>

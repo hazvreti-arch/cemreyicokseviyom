@@ -1264,7 +1264,21 @@ body.night h1::after {
       }
       body.night .heart-outline { width: min(76vw, 390px); }
       body.night .frame { inset: 6% 0; }
-      body.night .ring.ring-three { opacity: .6; animation: none; }
+      /* Keep the visual layers, but spend fewer frames animating them on touch devices. */
+      body.night .ring.ring-two,
+      body.night .ring.ring-three,
+      body.night .heart-outline,
+      body.night .halo,
+      body.night .spark,
+      body.night .stars::before,
+      body.night .stars::after {
+        animation: none;
+      }
+      body.night .ring.ring-three { opacity: .6; }
+      body.night .heart:nth-of-type(n+4),
+      body.night .petal:nth-of-type(n+2) { display: none; }
+      body.night .spark { opacity: .78; }
+      body.night .halo { opacity: .58; }
       body.night .aurora::before { animation-duration: 62s; }
       body.night .heart { animation-duration: 31s; }
       body.night .petal { animation-duration: 38s; }

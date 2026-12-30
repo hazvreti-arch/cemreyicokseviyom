@@ -396,6 +396,20 @@ h1 .first,h1 .second{font-size:1em;line-height:inherit}
  :root{--headline-size:clamp(1.65rem,6.4vh,3.55rem)}
 }
 
+
+/* mobile orbit balance */
+@media(max-width:700px),(pointer:coarse){
+ .orbit{left:50%;top:50%}
+ .orbit.one{width:88%;height:44%;transform:translate(-50%,-50%) rotate(-18deg)}
+ .orbit.two{width:70%;height:82%;transform:translate(-50%,-50%) rotate(26deg)}
+ .orbit.three{width:88%;height:32%;transform:translate(-50%,-50%) rotate(9deg)}
+}
+@media(max-width:480px){
+ .orbit.one{width:84%;height:42%}
+ .orbit.two{width:64%;height:76%}
+ .orbit.three{width:84%;height:30%}
+}
+
 </style>
 </head>
 <body>

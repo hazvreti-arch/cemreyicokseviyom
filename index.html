@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#f8eaf0">
+  <meta name="theme-color" content="#100b1b">
   <meta name="description" content="cemreyi çok seviyorum">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23c76580' d='M16 28 3.8 15.7C-2.5 8.8 7.4-.8 15 7l1 1 1-1c7.6-7.8 17.5 1.8 11.2 8.7Z'/%3E%3C/svg%3E">
   <title>cemreyi çok seviyorum</title>
@@ -491,7 +491,7 @@
   
 </style>
 </head>
-<body>
+<body class="night">
   <div class="scene" aria-hidden="true"></div>
   <div class="aurora" aria-hidden="true"></div>
   <div class="stars" aria-hidden="true"></div>
@@ -563,7 +563,7 @@
     </section>
   </main>
 
-  <button class="control theme" id="theme" type="button" aria-label="gece moduna geç" title="gece modu">☾</button>
+  <button class="control theme" id="theme" type="button" aria-label="gündüz moduna geç" title="gündüz modu">☀</button>
   <button class="control pause" id="pause" type="button" aria-label="animasyonları durdur" title="animasyonları durdur">Ⅱ</button>
 
   <style>
@@ -1028,5 +1028,282 @@ body.night h1::after {
       .pause { display: none; }
     }
   </style>
+
+  <style id="cinematic-rose-redesign">
+    /* A deliberately visible art-direction change: midnight plum, rose light and warm gold. */
+    :root { color-scheme: light; }
+    html { background: #0b0916; }
+    body.night {
+      color-scheme: dark;
+      --ink: #fff1f6;
+      --ink-soft: #edb8ca;
+      --rose: #ff86ad;
+      --rose-deep: #ffacc5;
+      --lilac: #c9b3ff;
+      --gold: #f4cf9d;
+      --glow: rgba(255, 92, 155, .48);
+      --star: rgba(255, 229, 240, .96);
+      --orbit: rgba(255, 158, 197, .52);
+      --night: 1;
+      color: var(--ink);
+      background: #0b0916;
+    }
+    body.night .scene {
+      background:
+        radial-gradient(ellipse at 50% 47%, rgba(105, 31, 83, .48) 0%, transparent 34%),
+        radial-gradient(ellipse at 13% 12%, rgba(74, 55, 133, .48) 0%, transparent 32%),
+        radial-gradient(ellipse at 88% 82%, rgba(159, 45, 105, .3) 0%, transparent 31%),
+        radial-gradient(ellipse at 50% 110%, rgba(66, 36, 91, .34), transparent 42%),
+        linear-gradient(135deg, #0b0917 0%, #1a1025 48%, #100b1d 100%);
+    }
+    body.night .scene::before,
+    body.night .scene::after {
+      border-color: rgba(255, 174, 207, .17);
+      box-shadow: 0 0 0 20px rgba(245, 171, 204, .045), 0 0 0 44px rgba(183, 153, 235, .035);
+    }
+    body.night .aurora::before {
+      width: 88vw;
+      height: 68vh;
+      background: radial-gradient(ellipse, rgba(255, 83, 151, .28), rgba(169, 86, 202, .12) 44%, transparent 72%);
+      opacity: .9;
+    }
+    body.night .aurora::after {
+      background: radial-gradient(ellipse, rgba(120, 104, 220, .26), rgba(235, 116, 168, .1) 46%, transparent 72%);
+      opacity: .82;
+    }
+    body.night .stars {
+      opacity: 1;
+      background-image:
+        radial-gradient(1.5px 1.5px at 7% 19%, var(--star) 55%, transparent 100%),
+        radial-gradient(2px 2px at 17% 72%, var(--star) 55%, transparent 100%),
+        radial-gradient(1.2px 1.2px at 26% 31%, var(--star) 55%, transparent 100%),
+        radial-gradient(1.8px 1.8px at 36% 86%, var(--star) 55%, transparent 100%),
+        radial-gradient(1.4px 1.4px at 48% 13%, var(--star) 55%, transparent 100%),
+        radial-gradient(2px 2px at 58% 78%, var(--star) 55%, transparent 100%),
+        radial-gradient(1.3px 1.3px at 68% 28%, var(--star) 55%, transparent 100%),
+        radial-gradient(1.8px 1.8px at 79% 64%, var(--star) 55%, transparent 100%),
+        radial-gradient(1.4px 1.4px at 91% 21%, var(--star) 55%, transparent 100%),
+        radial-gradient(1.7px 1.7px at 94% 87%, var(--star) 55%, transparent 100%);
+    }
+    body.night .stars::before,
+    body.night .stars::after {
+      color: #ffd3e4;
+      text-shadow: 0 0 9px rgba(255, 164, 203, .9), 0 0 22px rgba(190, 142, 255, .5);
+    }
+    body.night .constellation-map { opacity: .58; }
+    body.night .constellation-lines {
+      stroke: rgba(255, 190, 218, .62);
+      stroke-width: 1.35;
+    }
+    body.night .constellation-points {
+      fill: rgba(255, 218, 234, .98);
+      filter: none;
+    }
+    body.night .constellation-points circle:nth-child(3n) { fill: #ffd59f; }
+    body.night .cosmic-sheen::before,
+    body.night .cosmic-sheen::after {
+      border-color: rgba(255, 178, 213, .25);
+      box-shadow:
+        0 0 0 26px rgba(255, 189, 220, .055),
+        0 0 0 54px rgba(184, 151, 239, .045),
+        0 0 0 86px rgba(255, 197, 213, .022);
+    }
+    body.night .composition {
+      width: min(94vw, 980px);
+      height: min(78svh, calc(var(--visible-height, 100svh) - 76px), 720px);
+      min-height: min(285px, calc(var(--visible-height, 100svh) - 76px));
+    }
+    body.night .composition::before {
+      opacity: .9;
+      background: conic-gradient(from 12deg,
+        transparent 0deg,
+        rgba(255, 255, 255, .08) 34deg,
+        rgba(255, 196, 220, .9) 58deg,
+        rgba(255, 147, 190, .32) 76deg,
+        transparent 112deg,
+        transparent 226deg,
+        rgba(255, 220, 190, .65) 254deg,
+        transparent 282deg);
+    }
+    body.night .composition::after {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      inset: 20% 13%;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(ellipse, rgba(255, 79, 145, .18) 0%, rgba(154, 99, 220, .1) 42%, transparent 72%);
+      opacity: .95;
+    }
+    body.night .frame {
+      inset: 4% 1%;
+      border-color: rgba(255, 187, 216, .48);
+      box-shadow:
+        inset 0 0 70px rgba(255, 116, 169, .09),
+        0 0 0 1px rgba(255, 231, 241, .16),
+        0 0 48px rgba(216, 91, 155, .12);
+    }
+    body.night .frame::before { inset: 12px; border-color: rgba(255, 239, 246, .35); }
+    body.night .frame::after { border-color: rgba(239, 188, 215, .34); }
+    body.night .ring {
+      border-color: rgba(255, 176, 211, .56);
+      box-shadow: 0 0 18px rgba(248, 112, 174, .12);
+    }
+    body.night .ring.ring-two { border-color: rgba(193, 174, 255, .48); }
+    body.night .ring.ring-three { border-color: rgba(248, 209, 169, .4); }
+    body.night .ring-dot {
+      width: 8px;
+      height: 8px;
+      background: #ffd5e5;
+      box-shadow: 0 0 12px 4px rgba(255, 143, 190, .58), 0 0 28px rgba(255, 117, 176, .3);
+    }
+    body.night .ring-two .ring-dot { background: #d2bfff; }
+    body.night .ring-three .ring-dot { background: #ffdaa8; }
+    body.night .heart-aura {
+      width: min(78vw, 690px);
+      background:
+        radial-gradient(circle, rgba(255, 96, 157, .31) 0%, rgba(182, 101, 215, .18) 36%, transparent 70%),
+        radial-gradient(circle, rgba(255, 226, 238, .13), transparent 62%);
+    }
+    body.night .heart-outline {
+      width: min(66vw, 520px);
+      opacity: .46;
+    }
+    body.night .heart-outline path {
+      fill: rgba(255, 111, 168, .075);
+      stroke: rgba(255, 184, 214, .92);
+      stroke-width: 1.6;
+      stroke-dasharray: 4 6;
+    }
+    body.night .text-wrap { z-index: 3; padding: 24px 8px; }
+    body.night h1 {
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      font-size: clamp(3.15rem, 9.1vw, 8.2rem);
+      font-weight: 500;
+      line-height: .91;
+      letter-spacing: -.065em;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, .2), 0 0 48px rgba(255, 101, 163, .24);
+    }
+    body.night h1 .line-one {
+      color: #ff9fbd;
+      font-size: .88em;
+      font-style: italic;
+      letter-spacing: -.045em;
+      text-shadow: 0 0 32px rgba(255, 112, 166, .28);
+    }
+    body.night h1 .line-two {
+      background: linear-gradient(112deg, #fff4f7 0%, #ffb3cc 42%, #f0c3ff 76%, #ffe1b7 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      padding: .07em .025em .13em;
+    }
+    body.night h1::after {
+      left: 12%;
+      right: 12%;
+      bottom: -.12em;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255, 166, 202, .9), rgba(255, 220, 174, .92), rgba(201, 175, 255, .7), transparent);
+      box-shadow: 0 0 16px rgba(255, 141, 187, .35);
+      opacity: .88;
+    }
+    body.night .heart-mark {
+      color: #ff83ae;
+      text-shadow: 0 0 14px rgba(255, 96, 155, .85), 0 0 30px rgba(255, 96, 155, .4);
+    }
+    body.night .halo {
+      background: radial-gradient(ellipse, rgba(255, 224, 237, .22), rgba(255, 95, 158, .2) 36%, rgba(160, 100, 223, .08) 54%, transparent 72%);
+    }
+    body.night .spark {
+      color: #ffd7e8;
+      text-shadow: 0 0 12px rgba(255, 158, 202, .9), 0 0 24px rgba(255, 158, 202, .34);
+    }
+    body.night .corner {
+      border-color: rgba(255, 184, 214, .72);
+      opacity: .78;
+      width: 38px;
+      height: 38px;
+    }
+    body.night .heart {
+      color: var(--rose);
+      text-shadow: 0 0 18px rgba(255, 104, 166, .45);
+    }
+    body.night .petal { color: rgba(255, 190, 215, .78); }
+    body.night .meteor { color: #ffd1e2; text-shadow: 0 0 14px rgba(255, 115, 171, .9); }
+    body.night .meteor::after {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255, 176, 207, .92));
+    }
+    body.night .control {
+      color: #fff0f6;
+      border-color: rgba(255, 206, 226, .38);
+      background: linear-gradient(145deg, rgba(71, 43, 75, .9), rgba(37, 27, 51, .78));
+      box-shadow:
+        0 10px 30px rgba(0, 0, 0, .26),
+        inset 0 1px 0 rgba(255, 255, 255, .2),
+        inset 0 -1px 0 rgba(255, 160, 202, .14);
+    }
+    body.night .control:hover {
+      border-color: rgba(255, 220, 235, .72);
+      box-shadow: 0 0 0 4px rgba(255, 135, 183, .1), 0 12px 32px rgba(0, 0, 0, .32);
+    }
+    body.night .control:focus-visible {
+      outline: 2px solid #ffd3e6;
+      outline-offset: 4px;
+    }
+    body.night .control:active { transform: scale(.94); }
+    body.night.surprise .heart-aura { scale: 1.14; opacity: 1; }
+    body.night.surprise .heart-outline { opacity: .68; }
+    body.night.surprise .ring-dot { box-shadow: 0 0 24px 9px rgba(255, 143, 190, .55); }
+
+    @media (max-width: 700px), (pointer: coarse) {
+      body.night .composition {
+        width: 96vw;
+        height: min(68svh, calc(var(--visible-height, 100svh) - 76px), 520px);
+        min-height: min(260px, calc(var(--visible-height, 100svh) - 76px));
+      }
+      body.night .heart-outline { width: min(76vw, 390px); }
+      body.night .frame { inset: 6% 0; }
+      body.night .ring.ring-three { opacity: .6; animation: none; }
+      body.night .aurora::before { animation-duration: 62s; }
+      body.night .heart { animation-duration: 31s; }
+      body.night .petal { animation-duration: 38s; }
+      body.night .constellation-map { opacity: .4; }
+      body.night .control { width: 48px; height: 48px; }
+    }
+    @media (max-width: 480px) {
+      body.night .composition {
+        width: 97vw;
+        height: min(65svh, calc(var(--visible-height, 100svh) - 76px), 440px);
+        min-height: min(238px, calc(var(--visible-height, 100svh) - 76px));
+      }
+      body.night h1 {
+        font-size: clamp(2.45rem, 10.6vw, 4.15rem);
+        line-height: .96;
+        letter-spacing: -.067em;
+      }
+      body.night h1 .line-one { font-size: .84em; }
+      body.night .frame { inset: 8% 1%; }
+      body.night .heart-aura { width: 88vw; }
+      body.night .corner { width: 26px; height: 26px; }
+      body.night .spark.s2, body.night .spark.s3 { display: none; }
+    }
+    @media (max-height: 500px) and (orientation: landscape) {
+      body.night .composition {
+        width: min(78vw, 760px);
+        height: min(84svh, calc(var(--visible-height, 100svh) - 52px));
+        min-height: min(205px, calc(var(--visible-height, 100svh) - 52px));
+      }
+      body.night h1 { font-size: clamp(2rem, 8.2vh, 4.3rem); }
+      body.night .heart-outline { width: min(46vw, 310px); }
+      body.night .frame { inset: 2% 7%; }
+      body.night .control { width: 44px; height: 44px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body.night .composition::after { animation: none !important; }
+      body.night .heart-aura { animation: none !important; }
+    }
+  </style>
+
 </body>
 </html>

@@ -373,10 +373,10 @@
       border: 1px solid rgba(153,104,125,.22);
       border-radius: 50%;
       color: var(--ink);
-      background: rgba(255,255,255,.38);
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.72), rgba(255,246,250,.34) 52%, rgba(222,188,205,.2));
       box-shadow: 0 8px 25px rgba(145,89,111,.08), inset 0 1px 0 rgba(255,255,255,.8);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      /* Preserve the glass highlight without sampling and blurring the page behind it. */
       font: 18px/1 system-ui, sans-serif;
       cursor: pointer;
       pointer-events: auto;
@@ -828,7 +828,6 @@
     body.economy .spark, body.economy .stars::before, body.economy .stars::after {
       animation-duration: 11s;
     }
-    body.economy .control { backdrop-filter: none; -webkit-backdrop-filter: none; }
     h1.tap-pulse { animation: tapPulse .38s ease-out; }
     @keyframes tapPulse { 0% { transform: scale(1); } 42% { transform: scale(1.04); } 100% { transform: scale(1); } }
   </style>

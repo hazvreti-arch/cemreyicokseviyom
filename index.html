@@ -410,6 +410,23 @@ h1 .first,h1 .second{font-size:1em;line-height:inherit}
  .orbit.three{width:84%;height:30%}
 }
 
+
+/* mobile orbit balance v2: keep the full frame inside the viewport */
+@media(max-width:700px),(pointer:coarse){
+ .frame{inset:10% 10%}
+ .frame:after{inset:-8px 12%}
+ .orbit.one{width:80%;height:42%}
+ .orbit.two{width:62%;height:74%}
+ .orbit.three{width:80%;height:30%}
+}
+@media(max-width:480px){
+ .frame{inset:11% 11%}
+ .frame:after{inset:-7px 13%}
+ .orbit.one{width:78%;height:40%}
+ .orbit.two{width:60%;height:72%}
+ .orbit.three{width:78%;height:28%}
+}
+
 </style>
 </head>
 <body>

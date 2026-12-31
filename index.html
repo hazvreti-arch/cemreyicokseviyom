@@ -830,6 +830,17 @@ body.motion-reduced .stage:before{animation:none!important}
  .spark{display:none}
  .float:nth-child(n+3){display:none}
 }
+
+/* Static ambient scene on touch and constrained devices: preserve the artwork, stop idle motion. */
+body.economy .nebula:before,body.economy .nebula:after,body.economy .stars,body.economy .star-map,
+body.economy .stage:before,body.economy .seal,body.economy .orbit,body.economy .spark,
+body.economy .moon-sigil,body.economy .heart-icon,body.economy .float{animation:none!important}
+body.economy .stars,body.economy .star-map{opacity:.82}
+body.economy .seal{opacity:.8}
+body.economy .orbit{opacity:.7}
+body.economy .spark{opacity:.78}
+body.economy .moon-sigil{opacity:.8}
+body.economy .float{display:none}
 </style>
 </head>
 <body>
@@ -964,7 +975,7 @@ const getBurstContext=()=>{
  return burstContext;
 };
 let effects=[],effectFrame=0,lastEffectFrame=0,canvasDpr=1,canvasWidth=0,canvasHeight=0,dirtyLeft=0,dirtyTop=0,dirtyRight=0,dirtyBottom=0,dirtyReady=false;
-if(lowPower)body.classList.add('economy');
+if(lowPower||coarse.matches)body.classList.add('economy');
 const resizeBurstCanvas=(width,height)=>{
  if(!burstContext)return;
  const dpr=Math.min(window.devicePixelRatio||1,(coarse.matches||lowPower)?1.25:1.5);

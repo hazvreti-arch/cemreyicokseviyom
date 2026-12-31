@@ -263,7 +263,7 @@ body.motion-reduced .pause{display:none}
 @keyframes heart-pulse{0%,100%{transform:scale(.9)}50%{transform:scale(1.17)}}
 @keyframes nebula-drift{from{transform:translate3d(-5%,-3%,0) rotate(-13deg)}to{transform:translate3d(5%,4%,0) rotate(10deg)}}
 @keyframes float-away{0%{opacity:0;transform:translate3d(0,0,0) rotate(-12deg) scale(.75)}12%{opacity:.45}82%{opacity:.43}100%{opacity:0;transform:translate3d(var(--drift,22px),-116svh,0) rotate(38deg) scale(1.04)}}
-.burst-layer{position:fixed;z-index:12;inset:0;width:100%;height:100%;display:block;overflow:hidden;pointer-events:none}
+.burst-layer{position:fixed;z-index:12;top:var(--visual-top,0px);left:var(--visual-left,0px);width:var(--visual-width,100vw);height:var(--visual-height,100svh);display:block;overflow:hidden;pointer-events:none}
 @media(max-width:700px),(pointer:coarse){
   .stage{width:97vw;height:min(70svh,calc(var(--visual-height,100svh) - 72px),570px);min-height:min(228px,calc(var(--visual-height,100svh) - 72px))}
   .orbit.two,.orbit.three{animation:none}.orbit.two{opacity:.72}.orbit.three{opacity:.38}
@@ -629,9 +629,9 @@ const resizeBurstCanvas=(width,height)=>{
  if(!burstContext)return;
  const dpr=Math.min(window.devicePixelRatio||1,(coarse.matches||lowPower)?1.25:1.5);
  const pixelWidth=Math.max(1,Math.round(width*dpr)),pixelHeight=Math.max(1,Math.round(height*dpr));
+ canvasWidth=width;canvasHeight=height;
  if(pixelWidth===burstLayer.width&&pixelHeight===burstLayer.height&&dpr===canvasDpr)return;
  burstLayer.width=pixelWidth;burstLayer.height=pixelHeight;canvasDpr=dpr;canvasReady=true;
- canvasWidth=width;canvasHeight=height;
  burstContext.setTransform(dpr,0,0,dpr,0,0);
 };
 const clearEffects=()=>{

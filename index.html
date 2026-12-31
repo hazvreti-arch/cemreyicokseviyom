@@ -488,7 +488,7 @@ main{padding-left:max(12px,var(--safe-l));padding-right:max(12px,var(--safe-r))}
 /* touch devices: keep the globe as the single ambient motion */
 @media(max-width:700px),(pointer:coarse){
  .world-globe{animation:none;opacity:.84}
- .world-globe .globe-spin{animation-duration:240s}
+ .world-globe .globe-spin,.nebula:after{animation:none!important}
  .stars,.star-map,.seal,.stage:before,.moon-sigil,.float,.heart-icon{animation:none!important}
  .stars{opacity:.9}
  .seal{opacity:.7}

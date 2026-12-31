@@ -511,6 +511,19 @@ body.economy .seal,
 body.economy .stage:before{animation-play-state:paused}
 
 
+/* Touch screens: keep only the slow globe rotation as ambient motion.
+   The nebula's large radial field is static on mobile to avoid a second
+   continuously composited layer and unnecessary battery use. */
+@media(max-width:700px),(pointer:coarse){
+ .nebula:before{
+  animation:none!important;
+  transform:translate3d(-16%,-10%,0) rotate(-15deg);
+ }
+ .nebula:after{display:none!important;animation:none!important}
+ .world-globe{animation:none!important}
+ .world-orbits .orbit-satellite{animation:none!important}
+}
+
 /* Reduced-motion users must see the finished composition, not a paused intro frame. */
 body.motion-reduced *,
 body.motion-reduced *::before,

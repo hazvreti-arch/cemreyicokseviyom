@@ -496,7 +496,8 @@ main{padding-left:max(12px,var(--safe-l));padding-right:max(12px,var(--safe-r))}
  .float{display:none}
  .spark{animation:none;opacity:.78}
  .grain{opacity:.045}
-}body.economy .world-globe .globe-spin,
+}
+body.economy .world-globe .globe-spin,
 body.economy .nebula:before,
 body.economy .stars,
 body.economy .star-map,
@@ -778,7 +779,8 @@ if(finePointer.matches&&!lowPower){
   pointerX=(event.clientX/Math.max(1,innerWidth)-.5)*8;
   pointerY=(event.clientY/Math.max(1,innerHeight)-.5)*8;
   if(!pointerFrame)pointerFrame=requestAnimationFrame(renderTilt);
- },{passive:true}); addEventListener('pointerleave',()=>{
+ },{passive:true});
+ addEventListener('pointerleave',()=>{
   pointerX=0;pointerY=0;if(!pointerFrame)pointerFrame=requestAnimationFrame(renderTilt);
  },{passive:true});
 }

@@ -505,6 +505,25 @@ body.economy .star-map,
 body.economy .seal,
 body.economy .stage:before{animation-play-state:paused}
 
+
+/* Reduced-motion users must see the finished composition, not a paused intro frame. */
+body.motion-reduced *,
+body.motion-reduced *::before,
+body.motion-reduced *::after{
+  animation:none!important;
+  transition:none!important;
+}
+body.motion-reduced h1{opacity:1;transform:none}
+body.motion-reduced h1:after{transform:scaleX(1)}
+body.motion-reduced .frame{opacity:1;transform:rotate(-3deg) scale(1)}
+body.motion-reduced .stage:after{opacity:1}
+body.motion-reduced .orbit{opacity:1}
+body.motion-reduced .seal{opacity:.7;scale:1}
+body.motion-reduced .heart-markup{opacity:.24;scale:1}
+body.motion-reduced .heart-markup .stroke{stroke-dashoffset:0}
+body.motion-reduced .corner{opacity:.82}
+body.motion-reduced .spark{opacity:.78}
+body.motion-reduced .control{display:none}
 </style>
 </head>
 <body>

@@ -759,6 +759,57 @@ body.motion-reduced .stage:before{animation:none!important}
  .letter-cat-button.is-loved .cat-heart{opacity:1}
 }
 
+
+/* Smoother letter entrance and a little extra life for the kitten. */
+.letter-dialog{
+ opacity:0;transform:translateY(16px) scale(.975);
+ transition:opacity .34s ease,transform .42s cubic-bezier(.2,.75,.2,1),overlay .34s allow-discrete,display .34s allow-discrete;
+}
+.letter-dialog[open]{opacity:1;transform:translateY(0) scale(1)}
+@starting-style{.letter-dialog[open]{opacity:0;transform:translateY(16px) scale(.975)}}
+.letter-dialog::backdrop{
+ background-color:transparent;backdrop-filter:blur(0);
+ transition:background-color .34s ease,backdrop-filter .34s ease;
+}
+.letter-dialog[open]::backdrop{background-color:rgba(5,4,12,.76);backdrop-filter:blur(5px)}
+@starting-style{.letter-dialog[open]::backdrop{background-color:transparent;backdrop-filter:blur(0)}}
+.letter-inner{padding-top:22px;padding-bottom:18px}
+.letter-title{margin-bottom:2px}
+.letter-copy{margin:5px auto 13px;font-size:17px;line-height:1.5}
+.letter-cat{width:158px;height:137px;margin:0 auto;filter:drop-shadow(0 9px 12px rgba(0,0,0,.15))}
+.letter-cat .cat-tail{transform-origin:145px 119px;animation:cat-tail 2.6s ease-in-out infinite}
+.letter-cat .cat-paw{transform-origin:132px 111px;animation:cat-wave 2.2s ease-in-out infinite}
+.letter-cat .cat-ear{transform-origin:54px 31px;animation:cat-ear 4.3s ease-in-out infinite}
+.letter-cat-button .letter-cat{animation:cat-idle 4.8s ease-in-out infinite}
+.cat-reply{
+ min-height:0;margin:0 auto 4px;color:#f6c2d7;font:italic 13px/1.4 Georgia,serif;
+ opacity:0;transform:translateY(5px);transition:opacity .24s ease,transform .3s ease;
+}
+.letter-cat-button.has-greeted + .cat-reply{opacity:1;transform:translateY(0)}
+@keyframes cat-idle{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(.8deg)}}
+.letter-cat-button.is-loved .letter-cat{animation:cat-happy .85s cubic-bezier(.2,.8,.2,1)}
+.letter-cat-button.is-loved .cat-tail{animation:cat-tail-happy .34s ease-in-out 4}
+.letter-cat-button.is-loved .cat-paw{animation:cat-wave-happy .36s ease-in-out 4}
+.letter-close{transition:transform .24s ease,background-color .24s ease,border-color .24s ease}
+.letter-close:hover{transform:rotate(90deg);background:rgba(255,255,255,.12);border-color:rgba(255,218,232,.55)}
+@keyframes cat-tail-happy{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(28deg)}}
+@keyframes cat-wave-happy{0%,100%{transform:rotate(0)}50%{transform:rotate(-34deg)}}
+@keyframes cat-happy{
+ 0%,100%{transform:translateY(0) rotate(0) scale(1)}
+ 24%{transform:translateY(-14px) rotate(-4deg) scale(1.055)}
+ 48%{transform:translateY(0) rotate(3deg) scale(.99)}
+ 72%{transform:translateY(-5px) rotate(-2deg) scale(1.025)}
+}
+@media(max-width:480px){
+ .letter-inner{padding:19px 17px 16px}
+ .letter-cat{width:148px;height:128px}
+ .letter-copy{font-size:15px;margin-bottom:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .letter-dialog,.letter-dialog::backdrop,.letter-close,.cat-reply{transition:none!important}
+ .letter-cat-button .letter-cat,.letter-cat .cat-tail,.letter-cat .cat-paw,.letter-cat .cat-ear{animation:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -879,33 +930,55 @@ body.motion-reduced .stage:before{animation:none!important}
 <dialog class="letter-dialog" id="letterDialog" aria-labelledby="letterTitle">
  <div class="letter-inner">
   <button class="letter-close" id="letterClose" type="button" aria-label="mektubu kapat">×</button>
-  <p class="letter-kicker">sana minicik bir not</p>
   <h2 class="letter-title" id="letterTitle">birtaneeeemmmm ♡</h2>
   <button class="letter-cat-button" id="letterCat" type="button" aria-label="kediye dokun ve küçük sürprizi gör">
-   <svg class="letter-cat" viewBox="0 0 120 104" aria-hidden="true">
-   <ellipse cx="60" cy="91" rx="34" ry="6" fill="#080711" opacity=".35"/>
-   <path class="cat-tail" d="M88 76c19 1 21-13 12-20-5-4-10-1-8 3" fill="none" stroke="#d8b7ad" stroke-width="8" stroke-linecap="round"/>
-   <path d="M30 49 29 19q1-8 9-2l16 14M69 31 84 17q8-5 9 4l-1 29" fill="#f3d8ce" stroke="#b98f91" stroke-width="2" stroke-linejoin="round"/>
-   <path d="m35 28 1-7 10 10m33 0 9-9-1 14" fill="#e99cae"/>
-   <path d="M25 52q2-20 35-22 33 2 36 23l-4 25q-5 17-32 17T28 78Z" fill="#f4ded4" stroke="#b98f91" stroke-width="2"/>
-   <path d="M38 59q-4 7 2 8m38-8q4 7-2 8" fill="none" stroke="#49313d" stroke-width="3" stroke-linecap="round"/>
-   <path d="m57 69 4 3 4-3q-4-5-8 0" fill="#d9829c"/>
-   <path d="M61 72q-5 8-11 3m11-3q5 8 11 3" fill="none" stroke="#8d6570" stroke-width="1.6" stroke-linecap="round"/>
-   <path d="M34 70 13 66m21 8-21 2m73-6 20-4m-20 8 20 2" stroke="#b98f91" stroke-width="1.4" stroke-linecap="round"/>
-   <path d="M41 88q-4-10 4-12 8-1 9 12m12 0q2-11 10-12 8 2 5 12" fill="#e8c5bd"/>
-   <g class="cat-paw"><path d="M78 75q-3-12 5-19 8-4 12 4l-1 17q-8 7-16-2" fill="#f4ded4" stroke="#b98f91" stroke-width="2"/><path d="M82 68q5-5 10 0" fill="none" stroke="#d9a7a8" stroke-width="2" stroke-linecap="round"/></g>
-   <g class="cat-ear"><path d="M28 18q-1-8 7-3l7 8" fill="none" stroke="#b98f91" stroke-width="1.5"/></g>
-   <path d="m17 35 3-5 3 5 5 2-5 2-3 5-3-5-5-2Z" fill="#f3b6ce"/>
-   <path d="m98 34 2-4 2 4 4 2-4 2-2 4-2-4-4-2Z" fill="#e4c8ff"/>
-  </svg>
+   <svg class="letter-cat" viewBox="0 0 180 156" aria-hidden="true">
+    <defs>
+     <linearGradient id="kittenFur" x1="0" y1="0" x2=".2" y2="1">
+      <stop offset="0" stop-color="#fff0e8"/><stop offset="1" stop-color="#eac9c3"/>
+     </linearGradient>
+     <linearGradient id="kittenEar" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7b9c9"/><stop offset="1" stop-color="#e89eb4"/>
+     </linearGradient>
+     <radialGradient id="kittenCheek">
+      <stop offset="0" stop-color="#f29db2" stop-opacity=".68"/><stop offset="1" stop-color="#f29db2" stop-opacity="0"/>
+     </radialGradient>
+    </defs>
+    <ellipse cx="91" cy="143" rx="48" ry="7" fill="#080711" opacity=".25"/>
+    <path class="cat-tail" d="M126 119c20 7 34-4 30-19-2-8-11-11-16-5-4 5 0 10 5 9" fill="none" stroke="#dcbab3" stroke-width="11" stroke-linecap="round"/>
+    <path d="M49 70 43 29q-2-13 10-7l25 26m34 0 25-26q12-6 10 7l-6 41" fill="url(#kittenFur)" stroke="#b98f91" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="m53 49-3-18q0-5 5-2l17 19m39 0 17-19q5-3 5 2l-3 18" fill="url(#kittenEar)"/>
+    <path d="M36 83c0-35 22-55 55-55s55 20 55 55l-5 28c-4 22-23 32-50 32s-46-10-50-32Z" fill="url(#kittenFur)" stroke="#b98f91" stroke-width="2.8"/>
+    <path d="M46 119c-2 12 7 20 20 20h51c13 0 22-8 20-20-7 7-17 10-27 10H73c-10 0-20-3-27-10Z" fill="#f8e5df" opacity=".8"/>
+    <path d="M58 82q-5 8 2 13m60-13q5 8-2 13" fill="none" stroke="#49313d" stroke-width="3.8" stroke-linecap="round"/>
+    <path d="M62 77q6-6 12-1m32 0q6-5 12 1" fill="none" stroke="#b98f91" stroke-width="2" stroke-linecap="round" opacity=".65"/>
+    <ellipse cx="55" cy="105" rx="15" ry="9" fill="url(#kittenCheek)"/>
+    <ellipse cx="127" cy="105" rx="15" ry="9" fill="url(#kittenCheek)"/>
+    <path d="m84 96 7 5 7-5q-7-8-14 0Z" fill="#d9829c"/>
+    <path d="M91 101q-6 10-13 5m13-5q6 10 13 5" fill="none" stroke="#966b75" stroke-width="2" stroke-linecap="round"/>
+    <path d="M48 99 25 94m24 13-24 2m111-10 23-5m-23 13 24 2" stroke="#b98f91" stroke-width="1.8" stroke-linecap="round" opacity=".85"/>
+    <path d="M70 132q-2-10 7-12 9 0 11 12m7 0q2-12 11-12 9 2 7 12" fill="#f0d7d0" stroke="#c49a98" stroke-width="1.4"/>
+    <g class="cat-paw">
+     <path d="M124 120q-7-13 1-23 8-9 17-2 7 6 4 24-10 12-22 1Z" fill="#fff0e8" stroke="#b98f91" stroke-width="2.4"/>
+     <path d="M130 105q6-6 12 0" fill="none" stroke="#dba5aa" stroke-width="2" stroke-linecap="round"/>
+     <path d="M132 114q4 4 8 0" fill="none" stroke="#e1b0b4" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g class="cat-ear"><path d="M42 27q-2-13 10-7l10 9" fill="none" stroke="#fff5f0" stroke-width="2.2" stroke-linecap="round"/></g>
+    <path d="M72 121q8 8 19 7 11 1 19-7" fill="none" stroke="#e2b9b3" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
+    <path d="m91 117 3 4 5-1-2 5 2 4-6-1-4 3-1-5-4-3 6-1Z" fill="#e6a4b7" opacity=".9"/>
+    <path d="M115 37q9-12 17 0-8 11-17 0Zm8-9q-1 7-8 9 7 8 8 14 2-7 8-14-7-2-8-9Z" fill="#f0b3c8" stroke="#d993ad" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="123" cy="37" r="2.4" fill="#fff1f5"/>
+    <path d="m25 62 3-6 3 6 6 3-6 3-3 6-3-6-6-3Z" fill="#f3b6ce"/>
+    <path d="m151 61 2-5 3 5 5 2-5 3-3 5-2-5-5-3Z" fill="#e4c8ff"/>
+    <circle cx="39" cy="112" r="2" fill="#fff6f1" opacity=".8"/>
+    <circle cx="143" cy="114" r="2" fill="#fff6f1" opacity=".8"/>
+   </svg>
    <span class="cat-heart cat-heart-one" aria-hidden="true">♡</span>
    <span class="cat-heart cat-heart-two" aria-hidden="true">✦</span>
    <span class="cat-heart cat-heart-three" aria-hidden="true">♡</span>
-   <span class="cat-prompt">dokun bakalım, sana bir kalp sakladım</span>
   </button>
-  <p class="cat-reply" id="catReply" aria-live="polite">miyav diye bir selam bırakayım mı?</p>
-  <p class="letter-copy"><span class="letter-call">birtaneeeem beni sorrrr beni bulll ♡</span><br>aklına düştüğümde bu mektubu aç. burada sana ayrılmış minicik bir kalp var; iyi ki varsın.</p>
-  <p class="letter-song-label">şimdi sana bu şarkı eşlik etsin</p>
+  <p class="cat-reply" id="catReply" aria-live="polite"></p>
+  <p class="letter-copy"><span class="letter-call">birtaneeeem beni sorrrr beni bulll ♡</span></p>
   <iframe class="letter-player" title="Yaşar - Birtanem" src="https://open.spotify.com/embed/track/7tbD2Rl5Rxs7836NFZBQxM?utm_source=generator" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
   <p class="letter-credit">yaşar · birtanem</p>
  </div>
@@ -938,14 +1011,18 @@ let catResetTimer=0;
 letterCat.addEventListener('click',()=>{
  letterCat.classList.remove('is-loved');
  void letterCat.offsetWidth;
- letterCat.classList.add('is-loved');
- catReply.textContent='miyav! sana bir kalp bıraktım ♡';
+ letterCat.classList.add('is-loved','has-greeted');
+ catReply.textContent='miyav! ♡';
  clearTimeout(catResetTimer);
- catResetTimer=setTimeout(()=>letterCat.classList.remove('is-loved'),1500);
+ catResetTimer=setTimeout(()=>{
+  letterCat.classList.remove('is-loved','has-greeted');
+  catReply.textContent='';
+ },1700);
 });
 letter.addEventListener('close',()=>{
  clearTimeout(catResetTimer);
- letterCat.classList.remove('is-loved');
+ letterCat.classList.remove('is-loved','has-greeted');
+ catReply.textContent='';
  message.focus();
 });
 

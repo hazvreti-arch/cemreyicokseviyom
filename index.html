@@ -675,7 +675,7 @@ body.motion-reduced .stage:before{animation:none!important}
 .letter-title{margin:0;color:#fff1f6;font:italic 30px/1.15 Georgia,serif;text-shadow:0 0 22px rgba(255,137,182,.2)}
 .letter-copy{margin:9px auto 17px;max-width:320px;color:#f6dce7;font:16px/1.65 Georgia,serif}
 .letter-cat{display:block;width:118px;height:104px;margin:2px auto 8px;overflow:visible}
-.letter-cat .cat-tail{transform-origin:34px 70px;animation:cat-tail 2.1s ease-in-out infinite}
+.letter-cat .cat-tail{transform-origin:91px 72px;animation:cat-tail 2.1s ease-in-out infinite}
 .letter-cat .cat-paw{transform-origin:82px 65px;animation:cat-wave 1.8s ease-in-out infinite}
 .letter-cat .cat-ear{transform-origin:center;animation:cat-ear 3.8s ease-in-out infinite}
 .letter-song-label{margin:14px 0 8px;color:#f3c5d8;font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
@@ -693,6 +693,71 @@ body.motion-reduced .stage:before{animation:none!important}
 @media(prefers-reduced-motion:reduce){
  .letter-cat .cat-tail,.letter-cat .cat-paw,.letter-cat .cat-ear{animation:none!important}
 }
+
+/* The cat is a real little interaction, not just a decoration. */
+.letter-cat-button{
+ position:relative;display:grid;justify-items:center;gap:0;
+ width:156px;margin:2px auto 0;padding:0 0 2px;
+ border:0;border-radius:20px;background:transparent;color:inherit;
+ cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+}
+.letter-cat-button:focus-visible{outline:2px solid rgba(255,207,225,.92);outline-offset:5px}
+.letter-cat-button:active .letter-cat{transform:scale(.96)}
+.letter-cat-button .letter-cat{margin:2px auto 0;transform-origin:50% 88%}
+.cat-prompt{
+ display:block;margin-top:-1px;color:rgba(255,218,232,.68);
+ font:500 10px/1.45 system-ui,sans-serif;letter-spacing:.035em;
+ transition:color .2s ease,transform .2s ease;
+}
+.letter-cat-button:hover .cat-prompt,
+.letter-cat-button:focus-visible .cat-prompt{color:#ffd3e3}
+.cat-reply{
+ min-height:18px;margin:3px 0 8px;color:#f2bdd1;
+ font:italic 12px/1.45 Georgia,serif;letter-spacing:.015em;
+}
+.cat-heart{
+ position:absolute;z-index:2;top:23px;left:50%;
+ color:#ffc0d7;font:22px/1 Georgia,serif;
+ opacity:0;pointer-events:none;
+ text-shadow:0 0 13px rgba(255,124,177,.72);
+}
+.cat-heart-one{margin-left:-57px}
+.cat-heart-two{top:12px;margin-left:45px;color:#e0caff;font-size:16px}
+.cat-heart-three{top:48px;margin-left:56px;color:#ffe1b4;font-size:19px}
+.letter-cat-button.is-loved .letter-cat{animation:cat-happy .72s cubic-bezier(.2,.8,.2,1)}
+.letter-cat-button.is-loved .cat-tail{transform-origin:91px 72px;animation:cat-tail-happy .34s ease-in-out 4}
+.letter-cat-button.is-loved .cat-paw{animation:cat-wave-happy .36s ease-in-out 4}
+.letter-cat-button.is-loved .cat-ear{animation:cat-ear-happy .45s ease-in-out 2}
+.letter-cat-button.is-loved .cat-heart-one{animation:cat-heart-rise .95s ease-out}
+.letter-cat-button.is-loved .cat-heart-two{animation:cat-heart-rise .82s .08s ease-out}
+.letter-cat-button.is-loved .cat-heart-three{animation:cat-heart-rise .9s .16s ease-out}
+@keyframes cat-happy{
+ 0%,100%{transform:translateY(0) rotate(0) scale(1)}
+ 24%{transform:translateY(-11px) rotate(-5deg) scale(1.04)}
+ 48%{transform:translateY(0) rotate(4deg) scale(.99)}
+ 72%{transform:translateY(-4px) rotate(-2deg) scale(1.02)}
+}
+@keyframes cat-tail-happy{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(28deg)}}
+@keyframes cat-wave-happy{0%,100%{transform:rotate(0)}50%{transform:rotate(-34deg)}}
+@keyframes cat-ear-happy{0%,100%{transform:rotate(0)}35%{transform:rotate(-12deg)}70%{transform:rotate(7deg)}}
+@keyframes cat-heart-rise{
+ 0%{opacity:0;transform:translate3d(0,8px,0) scale(.5) rotate(-12deg)}
+ 25%{opacity:1}
+ 100%{opacity:0;transform:translate3d(0,-42px,0) scale(1.18) rotate(15deg)}
+}
+@media(max-width:480px){
+ .letter-cat-button{width:142px}
+ .cat-reply{margin-bottom:7px}
+}
+@media(prefers-reduced-motion:reduce){
+ .letter-cat-button.is-loved .letter-cat,
+ .letter-cat-button.is-loved .cat-tail,
+ .letter-cat-button.is-loved .cat-paw,
+ .letter-cat-button.is-loved .cat-ear,
+ .letter-cat-button.is-loved .cat-heart{animation:none!important}
+ .letter-cat-button.is-loved .cat-heart{opacity:1}
+}
+
 </style>
 </head>
 <body>
@@ -814,8 +879,9 @@ body.motion-reduced .stage:before{animation:none!important}
  <div class="letter-inner">
   <button class="letter-close" id="letterClose" type="button" aria-label="mektubu kapat">×</button>
   <p class="letter-kicker">sana minicik bir not</p>
-  <h2 class="letter-title" id="letterTitle">birtaneeeem ♡</h2>
-  <svg class="letter-cat" viewBox="0 0 120 104" role="img" aria-label="patisini sallayan sevimli kedi">
+  <h2 class="letter-title" id="letterTitle">birtaneeeemmmm ♡</h2>
+  <button class="letter-cat-button" id="letterCat" type="button" aria-label="kediye dokun ve küçük sürprizi gör">
+   <svg class="letter-cat" viewBox="0 0 120 104" aria-hidden="true">
    <ellipse cx="60" cy="91" rx="34" ry="6" fill="#080711" opacity=".35"/>
    <path class="cat-tail" d="M88 76c19 1 21-13 12-20-5-4-10-1-8 3" fill="none" stroke="#d8b7ad" stroke-width="8" stroke-linecap="round"/>
    <path d="M30 49 29 19q1-8 9-2l16 14M69 31 84 17q8-5 9 4l-1 29" fill="#f3d8ce" stroke="#b98f91" stroke-width="2" stroke-linejoin="round"/>
@@ -831,7 +897,13 @@ body.motion-reduced .stage:before{animation:none!important}
    <path d="m17 35 3-5 3 5 5 2-5 2-3 5-3-5-5-2Z" fill="#f3b6ce"/>
    <path d="m98 34 2-4 2 4 4 2-4 2-2 4-2-4-4-2Z" fill="#e4c8ff"/>
   </svg>
-  <p class="letter-copy">bu küçük mektup sana. ne zaman açsan yüzünde minicik bir gülümseme olsun. iyi ki varsın, birtanem. ♡</p>
+   <span class="cat-heart cat-heart-one" aria-hidden="true">♡</span>
+   <span class="cat-heart cat-heart-two" aria-hidden="true">✦</span>
+   <span class="cat-heart cat-heart-three" aria-hidden="true">♡</span>
+   <span class="cat-prompt">dokun bakalım, sana bir kalp sakladım</span>
+  </button>
+  <p class="cat-reply" id="catReply" aria-live="polite">miyav diye bir selam bırakayım mı?</p>
+  <p class="letter-copy">birtaneeeemmmm, aklına düştüğümde bu mektubu aç. burada sana ayrılmış minicik bir kalp var; iyi ki varsın. ♡</p>
   <p class="letter-song-label">şimdi sana bu şarkı eşlik etsin</p>
   <iframe class="letter-player" title="Yaşar - Birtanem" src="https://open.spotify.com/embed/track/7tbD2Rl5Rxs7836NFZBQxM?utm_source=generator" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
   <p class="letter-credit">yaşar · birtanem</p>
@@ -859,7 +931,22 @@ letterClose.addEventListener('click',()=>letter.close());
 letter.addEventListener('click',event=>{
  if(event.target===letter)letter.close();
 });
-letter.addEventListener('close',()=>message.focus());
+const letterCat=document.getElementById('letterCat');
+const catReply=document.getElementById('catReply');
+let catResetTimer=0;
+letterCat.addEventListener('click',()=>{
+ letterCat.classList.remove('is-loved');
+ void letterCat.offsetWidth;
+ letterCat.classList.add('is-loved');
+ catReply.textContent='miyav! sana bir kalp bıraktım ♡';
+ clearTimeout(catResetTimer);
+ catResetTimer=setTimeout(()=>letterCat.classList.remove('is-loved'),1500);
+});
+letter.addEventListener('close',()=>{
+ clearTimeout(catResetTimer);
+ letterCat.classList.remove('is-loved');
+ message.focus();
+});
 
 const motion=matchMedia('(prefers-reduced-motion: reduce)'),coarse=matchMedia('(pointer: coarse)');
 const connection=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
@@ -995,7 +1082,7 @@ const createBurst=(x,y)=>{
  if(!effectFrame)effectFrame=requestAnimationFrame(drawEffects);
 };
 document.addEventListener('pointerdown',event=>{
- if(event.button===0&&!reduced&&!document.hidden&&pageActive&&!event.target.closest('.control'))createBurst(event.clientX,event.clientY);
+ if(event.button===0&&!reduced&&!document.hidden&&pageActive&&!event.target.closest('.control, .letter-cat-button'))createBurst(event.clientX,event.clientY);
 },{passive:true});
 const finePointer=matchMedia('(pointer: fine)');
 const renderTilt=()=>{

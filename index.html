@@ -247,8 +247,7 @@ body.economy .float:nth-child(n+3){display:none}
 body.economy .orbit.three{opacity:.3}
 body.motion-reduced .pause{display:none}
 @keyframes frame-arrive{from{opacity:0;transform:rotate(-3deg) scale(.93)}to{opacity:1;transform:rotate(-3deg) scale(1)}}
-@keyframes orbit-arrive{from{opacity:0;scale:.84}to{opacity:1;scale:1}}
-@keyframes orbit-spin{to{rotate:360deg}}@keyframes orbit-spin-back{to{rotate:-360deg}}
+@keyframes orbit-arrive{from{opacity:0;scale:.84}to{opacity:1;scale:1}}@keyframes orbit-spin{to{rotate:360deg}}@keyframes orbit-spin-back{to{rotate:-360deg}}
 @keyframes seal-in{from{opacity:0;scale:.92}to{opacity:1;scale:1}}
 @keyframes seal-glow{from{opacity:0;scale:.7}to{opacity:1;scale:1}}
 @keyframes heart-arrive{from{opacity:0;scale:.84}to{opacity:.38;scale:1}}
@@ -497,8 +496,7 @@ main{padding-left:max(12px,var(--safe-l));padding-right:max(12px,var(--safe-r))}
  .float{display:none}
  .spark{animation:none;opacity:.78}
  .grain{opacity:.045}
-}
-body.economy .world-globe .globe-spin,
+}body.economy .world-globe .globe-spin,
 body.economy .nebula:before,
 body.economy .stars,
 body.economy .star-map,
@@ -524,6 +522,40 @@ body.motion-reduced .heart-markup .stroke{stroke-dashoffset:0}
 body.motion-reduced .corner{opacity:.82}
 body.motion-reduced .spark{opacity:.78}
 body.motion-reduced .control{display:none}
+
+/* Low-power devices: skip every non-essential loop, but keep the finished scene visible. */
+body.economy .nebula:before,
+body.economy .nebula:after,
+body.economy .stars,
+body.economy .star-map,
+body.economy .seal,
+body.economy .stage:before,
+body.economy .stage:after,
+body.economy .frame,
+body.economy .world-globe,
+body.economy .world-globe .globe-spin,
+body.economy .heart-markup,
+body.economy .heart-markup .stroke,
+body.economy .moon-sigil,
+body.economy .corner,
+body.economy .spark,
+body.economy .float,
+body.economy h1,
+body.economy h1:after,
+body.economy .heart-icon{
+  animation:none!important;
+}
+body.economy h1{opacity:1;transform:none}
+body.economy h1:after{transform:scaleX(1)}
+body.economy .frame{opacity:1;transform:rotate(-3deg) scale(1)}
+body.economy .stage:after{opacity:1}
+body.economy .world-globe{opacity:.84}
+body.economy .heart-markup{opacity:.22}
+body.economy .heart-markup .stroke{stroke-dashoffset:0}
+body.economy .moon-sigil{opacity:.82}
+body.economy .corner{opacity:.82}
+body.economy .spark{opacity:.78}
+body.economy .seal{opacity:.7}
 </style>
 </head>
 <body>
@@ -747,8 +779,7 @@ if(finePointer.matches&&!lowPower){
   pointerX=(event.clientX/Math.max(1,innerWidth)-.5)*8;
   pointerY=(event.clientY/Math.max(1,innerHeight)-.5)*8;
   if(!pointerFrame)pointerFrame=requestAnimationFrame(renderTilt);
- },{passive:true});
- addEventListener('pointerleave',()=>{
+ },{passive:true}); addEventListener('pointerleave',()=>{
   pointerX=0;pointerY=0;if(!pointerFrame)pointerFrame=requestAnimationFrame(renderTilt);
  },{passive:true});
 }

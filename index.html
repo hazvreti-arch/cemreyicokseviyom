@@ -940,7 +940,7 @@ const createBurst=(x,y)=>{
  if(!effectFrame)effectFrame=requestAnimationFrame(drawEffects);
 };
 document.addEventListener('pointerdown',event=>{
- if(event.button===0&&!reduced&&!document.hidden&&pageActive&&)createBurst(event.clientX,event.clientY);
+ if(event.button===0&&!reduced&&!document.hidden&&pageActive)createBurst(event.clientX,event.clientY);
 },{passive:true});
 const finePointer=matchMedia('(pointer: fine)');
 const renderTilt=()=>{

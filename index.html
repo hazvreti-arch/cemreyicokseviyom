@@ -783,7 +783,7 @@ const getBurstContext=()=>{
  if(!burstContext)burstContext=burstLayer.getContext('2d',{alpha:true,desynchronized:true});
  return burstContext;
 };
-let effects=[],effectFrame=0,lastEffectFrame=0,canvasDpr=1,canvasWidth=0,canvasHeight=0,dirtyRects=[];
+let effects=[],effectFrame=0,lastEffectFrame=0,canvasDpr=1,canvasWidth=0,canvasHeight=0,dirtyLeft=0,dirtyTop=0,dirtyRight=0,dirtyBottom=0,dirtyReady=false;
 if(lowPower)body.classList.add('economy');
 const resizeBurstCanvas=(width,height)=>{
  if(!burstContext)return;
@@ -792,19 +792,17 @@ const resizeBurstCanvas=(width,height)=>{
  canvasWidth=width;canvasHeight=height;
  if(pixelWidth===burstLayer.width&&pixelHeight===burstLayer.height&&dpr===canvasDpr)return;
  burstLayer.width=pixelWidth;burstLayer.height=pixelHeight;canvasDpr=dpr;canvasReady=true;
- dirtyRects.length=0;
+ dirtyReady=false;
  burstContext.setTransform(dpr,0,0,dpr,0,0);
 };
 const clearEffects=()=>{
  effects.length=0;
  if(effectFrame)cancelAnimationFrame(effectFrame);
  effectFrame=0;lastEffectFrame=0;
- if(burstContext){
-  for(let i=0;i<dirtyRects.length;i++){
-   const r=dirtyRects[i];burstContext.clearRect(r.x,r.y,r.w,r.h);
-  }
+ if(burstContext&&dirtyReady){
+  burstContext.clearRect(dirtyLeft,dirtyTop,dirtyRight-dirtyLeft,dirtyBottom-dirtyTop);
  }
- dirtyRects.length=0;
+ dirtyReady=false;
 };
 const syncViewport=()=>{
  if(document.hidden||!pageActive||viewportFrame)return;
@@ -845,11 +843,10 @@ const drawEffects=now=>{
  const dt=lastEffectFrame?Math.min(32,Math.max(0,now-lastEffectFrame)):16.67;
  lastEffectFrame=now;
  const ctx=burstContext;
- for(let i=0;i<dirtyRects.length;i++){
-  const r=dirtyRects[i];ctx.clearRect(r.x,r.y,r.w,r.h);
- }
- dirtyRects.length=0;
+ if(dirtyReady)ctx.clearRect(dirtyLeft,dirtyTop,dirtyRight-dirtyLeft,dirtyBottom-dirtyTop);
+ dirtyReady=false;
  let active=false;
+ let nextLeft=Infinity,nextTop=Infinity,nextRight=-Infinity,nextBottom=-Infinity;
  for(let i=effects.length-1;i>=0;i--){
   const item=effects[i],progress=(now-item.start)/item.life;
   if(progress>=1){effects.splice(i,1);continue}
@@ -865,7 +862,8 @@ const drawEffects=now=>{
    ctx.beginPath();ctx.arc(item.x,item.y,radius+7,0,Math.PI*2);ctx.stroke();
    ctx.restore();
    const extent=radius+12;
-   dirtyRects.push({x:item.x-extent,y:item.y-extent,w:extent*2,h:extent*2});
+   nextLeft=Math.min(nextLeft,item.x-extent);nextTop=Math.min(nextTop,item.y-extent);
+   nextRight=Math.max(nextRight,item.x+extent);nextBottom=Math.max(nextBottom,item.y+extent);
   }else{
    item.x+=item.vx*dt;item.y+=item.vy*dt;item.vy+=.00018*dt;
    const drag=Math.pow(.997,dt/16.6667);
@@ -878,8 +876,12 @@ const drawEffects=now=>{
    ctx.shadowBlur=0;ctx.fillText(item.glyph,0,0);
    ctx.restore();
    const extent=Math.max(18,item.size*1.25);
-   dirtyRects.push({x:item.x-extent,y:item.y-extent,w:extent*2,h:extent*2});
+   nextLeft=Math.min(nextLeft,item.x-extent);nextTop=Math.min(nextTop,item.y-extent);
+   nextRight=Math.max(nextRight,item.x+extent);nextBottom=Math.max(nextBottom,item.y+extent);
   }
+ }
+ if(nextLeft!==Infinity){
+  dirtyLeft=nextLeft;dirtyTop=nextTop;dirtyRight=nextRight;dirtyBottom=nextBottom;dirtyReady=true;
  }
  if(active&&effects.length)effectFrame=requestAnimationFrame(drawEffects);
  else{lastEffectFrame=0}

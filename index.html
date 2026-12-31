@@ -229,23 +229,11 @@ h1:after{
   animation:float-away var(--duration,32s) var(--delay,0s) linear infinite;
 }
 .float:nth-child(2n){color:#d6c2ff}.float:nth-child(3n){color:#f0d0a2}
-.control{
-  position:fixed;z-index:10;width:46px;height:46px;display:grid;place-items:center;padding:0;
-  border:1px solid rgba(255,211,229,.34);border-radius:50%;color:#fff0f6;
-  background:linear-gradient(145deg,rgba(78,43,68,.9),rgba(36,25,45,.86));
-  box-shadow:0 9px 28px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.18);
-  font:18px/1 system-ui,sans-serif;cursor:pointer;pointer-events:auto;touch-action:manipulation;
-  transition:transform .2s ease,border-color .2s ease,background .3s ease;
-}
-.control:hover{border-color:rgba(255,239,246,.8)}
-.control:active{transform:scale(.93)}
-.control:focus-visible{outline:2px solid #ffe0ec;outline-offset:4px}
 body.paused *,body.paused *:before,body.paused *:after{animation-play-state:paused!important}
 body.economy .orbit.two,body.economy .orbit.three,body.economy .spark,body.economy .stars{animation-play-state:paused}
 body.economy .float:nth-child(n+3){display:none}
 body.economy .orbit.three{opacity:.3}
-body.motion-reduced .pause{display:none}
-@keyframes frame-arrive{from{opacity:0;transform:rotate(-3deg) scale(.93)}to{opacity:1;transform:rotate(-3deg) scale(1)}}
+body.motion-reduced @keyframes frame-arrive{from{opacity:0;transform:rotate(-3deg) scale(.93)}to{opacity:1;transform:rotate(-3deg) scale(1)}}
 @keyframes orbit-arrive{from{opacity:0;scale:.84}to{opacity:1;scale:1}}@keyframes orbit-spin{to{rotate:360deg}}@keyframes orbit-spin-back{to{rotate:-360deg}}
 @keyframes seal-in{from{opacity:0;scale:.92}to{opacity:1;scale:1}}
 @keyframes seal-glow{from{opacity:0;scale:.7}to{opacity:1;scale:1}}
@@ -281,8 +269,7 @@ body.motion-reduced .pause{display:none}
   .stage{width:min(85vw,900px);height:min(82svh,calc(var(--visual-height,100svh) - 50px));min-height:min(178px,calc(var(--visual-height,100svh) - 50px))}
   h1{letter-spacing:-.065em}
   .heart-markup{width:min(44vw,290px)}.frame{inset:1% 7%}.corner{width:20px;height:20px}
-  .control{width:44px;height:44px}
-}
+  }
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .orbit{opacity:.72}.seal{opacity:.8}.heart-markup{opacity:.34}
@@ -360,17 +347,7 @@ h1:after{
  box-shadow:0 0 18px rgba(255,130,180,.42);
 }
 .heart-icon{filter:none;text-shadow:0 0 13px rgba(255,87,151,.72),0 0 26px rgba(255,87,151,.3)}
-.control{
- border-color:rgba(255,211,229,.28);
- color:#fff0f6;
- background:linear-gradient(145deg,rgba(55,34,58,.92),rgba(19,15,29,.94));
- box-shadow:0 12px 34px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.16),0 0 26px rgba(255,116,166,.055);
- backdrop-filter:none;-webkit-backdrop-filter:none;
-}
-.control:hover{border-color:rgba(255,216,232,.72);box-shadow:0 12px 38px rgba(0,0,0,.4),0 0 28px rgba(255,116,166,.16)}
-.pause{top:calc(var(--visual-top,0px) + var(--visual-height,100svh) - max(18px,var(--safe-b)) - 44px);left:calc(var(--visual-left,0px) + var(--visual-width,100vw) - max(18px,var(--safe-r)) - 44px);width:44px;height:44px;font-size:15px}
-body.paused .pause{color:#ffc1d8;border-color:rgba(255,151,190,.58);background:rgba(80,35,64,.94)}
-.float{color:#ff9fbe;text-shadow:0 0 16px rgba(255,93,158,.48)}
+body.paused .float{color:#ff9fbe;text-shadow:0 0 16px rgba(255,93,158,.48)}
 .float:nth-child(2n){color:#d6c2ff}
 .float:nth-child(3n){color:#f0d0a2}
 @keyframes map-drift{from{transform:translate3d(-3px,2px,0) scale(1)}to{transform:translate3d(3px,-2px,0) scale(1.012)}}
@@ -468,7 +445,6 @@ body{user-select:auto}
 main{padding-left:max(12px,var(--safe-l));padding-right:max(12px,var(--safe-r))}
 .stage{width:min(100%,1040px);min-width:0}
 .copy{min-width:0;padding-left:0;padding-right:0}
-.control{width:44px;height:44px}
 @media(max-width:700px),(pointer:coarse){
  .stage{width:100%;transform:none}
  .world-globe{width:min(100%,390px);max-height:78%}
@@ -540,8 +516,7 @@ body.motion-reduced .heart-markup{opacity:.24;scale:1}
 body.motion-reduced .heart-markup .stroke{stroke-dashoffset:0}
 body.motion-reduced .corner{opacity:.82}
 body.motion-reduced .spark{opacity:.78}
-body.motion-reduced .control{display:none}
-
+body.motion-reduced 
 
 /* Low-power devices: skip every non-essential loop, but keep the finished scene visible. */
 body.economy .nebula:before,
@@ -655,168 +630,6 @@ body.motion-reduced .nebula:before,
 body.motion-reduced .stage:before{animation:none!important}
 @media(prefers-reduced-motion:reduce){
  .world-globe .globe-spin,.stars,.nebula:before,.stage:before{animation:none!important}
-}
-
-
-/* Keep the motion toggle's state perceivable without adding visual clutter. */
-.control[aria-pressed="true"]{border-color:rgba(255,224,237,.76);background:linear-gradient(145deg,rgba(111,56,88,.94),rgba(42,27,54,.94))}
-.control:focus-visible{outline:2px solid #ffe5ef;outline-offset:4px;box-shadow:0 0 0 6px rgba(255,160,195,.14)}
-
-/* A small letter reveal: isolated overlay, no page-height or layout shift. */
-#message[role="button"]{cursor:pointer;outline:none}
-#message[role="button"]:focus-visible{outline:2px solid rgba(255,207,225,.9);outline-offset:10px;border-radius:8px}
-.letter-dialog{
- width:min(92vw,440px);max-width:440px;max-height:min(84svh,650px);
- margin:auto;padding:0;border:1px solid rgba(255,205,224,.28);border-radius:26px;
- color:#fff4f8;background:linear-gradient(155deg,rgba(39,25,47,.98),rgba(15,13,27,.99));
- box-shadow:0 28px 90px rgba(0,0,0,.62),0 0 48px rgba(255,116,166,.13);
- overflow:auto;overscroll-behavior:contain;
-}
-.letter-dialog::backdrop{background:rgba(5,4,12,.76);backdrop-filter:blur(5px)}
-.letter-inner{position:relative;padding:24px 22px 20px;text-align:center}
-.letter-close{
- position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;
- border:1px solid rgba(255,218,232,.22);background:rgba(255,255,255,.06);
- color:#ffeaf2;font-size:22px;cursor:pointer;
-}
-.letter-close:focus-visible{outline:2px solid #ffe5ef;outline-offset:3px}
-.letter-kicker{margin:0 0 6px;color:#f4b8d0;font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase}
-.letter-title{margin:0;color:#fff1f6;font:italic 30px/1.15 Georgia,serif;text-shadow:0 0 22px rgba(255,137,182,.2)}
-.letter-copy{margin:9px auto 17px;max-width:320px;color:#f6dce7;font:16px/1.65 Georgia,serif}
-.letter-cat{display:block;width:118px;height:104px;margin:2px auto 8px;overflow:visible}
-.letter-cat .cat-tail{transform-origin:91px 72px;animation:cat-tail 2.1s ease-in-out infinite}
-.letter-cat .cat-paw{transform-origin:82px 65px;animation:cat-wave 1.8s ease-in-out infinite}
-.letter-cat .cat-ear{transform-origin:center;animation:cat-ear 3.8s ease-in-out infinite}
-.letter-song-label{margin:14px 0 8px;color:#f3c5d8;font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
-.letter-player{display:block;width:100%;height:80px;border:0;border-radius:13px;background:#17101d}
-.letter-credit{margin:8px 0 0;color:rgba(255,231,240,.58);font:11px/1.4 system-ui,sans-serif}
-@keyframes cat-tail{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(15deg)}}
-@keyframes cat-wave{0%,58%,100%{transform:rotate(0)}68%,82%{transform:rotate(-23deg)}75%,90%{transform:rotate(8deg)}}
-@keyframes cat-ear{0%,92%,100%{transform:rotate(0)}95%{transform:rotate(-8deg)}}
-@media(max-width:480px){
- .letter-inner{padding:22px 17px 17px}
- .letter-title{font-size:27px}
- .letter-cat{width:104px;height:92px}
- .letter-copy{font-size:15px;margin-bottom:12px}
-}
-@media(prefers-reduced-motion:reduce){
- .letter-cat .cat-tail,.letter-cat .cat-paw,.letter-cat .cat-ear{animation:none!important}
-}
-
-.letter-copy .letter-call{display:inline-block;margin-bottom:7px;color:#ffe1ed;font-style:italic;font-weight:600;text-shadow:0 0 18px rgba(255,137,182,.2)}
-/* The cat is a real little interaction, not just a decoration. */
-.letter-cat-button{
- position:relative;display:grid;justify-items:center;gap:0;
- width:156px;margin:2px auto 0;padding:0 0 2px;
- border:0;border-radius:20px;background:transparent;color:inherit;
- cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
-}
-.letter-cat-button:focus-visible{outline:2px solid rgba(255,207,225,.92);outline-offset:5px}
-.letter-cat-button:active .letter-cat{transform:scale(.96)}
-.letter-cat-button .letter-cat{margin:2px auto 0;transform-origin:50% 88%}
-.cat-prompt{
- display:block;margin-top:-1px;color:rgba(255,218,232,.68);
- font:500 10px/1.45 system-ui,sans-serif;letter-spacing:.035em;
- transition:color .2s ease,transform .2s ease;
-}
-.letter-cat-button:hover .cat-prompt,
-.letter-cat-button:focus-visible .cat-prompt{color:#ffd3e3}
-.cat-reply{
- min-height:18px;margin:3px 0 8px;color:#f2bdd1;
- font:italic 12px/1.45 Georgia,serif;letter-spacing:.015em;
-}
-.cat-heart{
- position:absolute;z-index:2;top:23px;left:50%;
- color:#ffc0d7;font:22px/1 Georgia,serif;
- opacity:0;pointer-events:none;
- text-shadow:0 0 13px rgba(255,124,177,.72);
-}
-.cat-heart-one{margin-left:-57px}
-.cat-heart-two{top:12px;margin-left:45px;color:#e0caff;font-size:16px}
-.cat-heart-three{top:48px;margin-left:56px;color:#ffe1b4;font-size:19px}
-.letter-cat-button.is-loved .letter-cat{animation:cat-happy .72s cubic-bezier(.2,.8,.2,1)}
-.letter-cat-button.is-loved .cat-tail{transform-origin:91px 72px;animation:cat-tail-happy .34s ease-in-out 4}
-.letter-cat-button.is-loved .cat-paw{animation:cat-wave-happy .36s ease-in-out 4}
-.letter-cat-button.is-loved .cat-ear{animation:cat-ear-happy .45s ease-in-out 2}
-.letter-cat-button.is-loved .cat-heart-one{animation:cat-heart-rise .95s ease-out}
-.letter-cat-button.is-loved .cat-heart-two{animation:cat-heart-rise .82s .08s ease-out}
-.letter-cat-button.is-loved .cat-heart-three{animation:cat-heart-rise .9s .16s ease-out}
-@keyframes cat-happy{
- 0%,100%{transform:translateY(0) rotate(0) scale(1)}
- 24%{transform:translateY(-11px) rotate(-5deg) scale(1.04)}
- 48%{transform:translateY(0) rotate(4deg) scale(.99)}
- 72%{transform:translateY(-4px) rotate(-2deg) scale(1.02)}
-}
-@keyframes cat-tail-happy{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(28deg)}}
-@keyframes cat-wave-happy{0%,100%{transform:rotate(0)}50%{transform:rotate(-34deg)}}
-@keyframes cat-ear-happy{0%,100%{transform:rotate(0)}35%{transform:rotate(-12deg)}70%{transform:rotate(7deg)}}
-@keyframes cat-heart-rise{
- 0%{opacity:0;transform:translate3d(0,8px,0) scale(.5) rotate(-12deg)}
- 25%{opacity:1}
- 100%{opacity:0;transform:translate3d(0,-42px,0) scale(1.18) rotate(15deg)}
-}
-@media(max-width:480px){
- .letter-cat-button{width:142px}
- .cat-reply{margin-bottom:7px}
-}
-@media(prefers-reduced-motion:reduce){
- .letter-cat-button.is-loved .letter-cat,
- .letter-cat-button.is-loved .cat-tail,
- .letter-cat-button.is-loved .cat-paw,
- .letter-cat-button.is-loved .cat-ear,
- .letter-cat-button.is-loved .cat-heart{animation:none!important}
- .letter-cat-button.is-loved .cat-heart{opacity:1}
-}
-
-
-/* Smoother letter entrance and a little extra life for the kitten. */
-.letter-dialog{
- opacity:0;transform:translateY(16px) scale(.975);
- transition:opacity .34s ease,transform .42s cubic-bezier(.2,.75,.2,1),overlay .34s allow-discrete,display .34s allow-discrete;
-}
-.letter-dialog[open]{opacity:1;transform:translateY(0) scale(1)}
-@starting-style{.letter-dialog[open]{opacity:0;transform:translateY(16px) scale(.975)}}
-.letter-dialog::backdrop{
- background-color:transparent;backdrop-filter:blur(0);
- transition:background-color .34s ease,backdrop-filter .34s ease;
-}
-.letter-dialog[open]::backdrop{background-color:rgba(5,4,12,.76);backdrop-filter:blur(5px)}
-@starting-style{.letter-dialog[open]::backdrop{background-color:transparent;backdrop-filter:blur(0)}}
-.letter-inner{padding-top:22px;padding-bottom:18px}
-.letter-title{margin-bottom:2px}
-.letter-copy{margin:5px auto 13px;font-size:17px;line-height:1.5}
-.letter-cat{width:158px;height:137px;margin:0 auto;filter:drop-shadow(0 9px 12px rgba(0,0,0,.15))}
-.letter-cat .cat-tail{transform-origin:145px 119px;animation:cat-tail 2.6s ease-in-out infinite}
-.letter-cat .cat-paw{transform-origin:132px 111px;animation:cat-wave 2.2s ease-in-out infinite}
-.letter-cat .cat-ear{transform-origin:54px 31px;animation:cat-ear 4.3s ease-in-out infinite}
-.letter-cat-button .letter-cat{animation:cat-idle 4.8s ease-in-out infinite}
-.cat-reply{
- min-height:0;margin:0 auto 4px;color:#f6c2d7;font:italic 13px/1.4 Georgia,serif;
- opacity:0;transform:translateY(5px);transition:opacity .24s ease,transform .3s ease;
-}
-.letter-cat-button.has-greeted + .cat-reply{opacity:1;transform:translateY(0)}
-@keyframes cat-idle{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(.8deg)}}
-.letter-cat-button.is-loved .letter-cat{animation:cat-happy .85s cubic-bezier(.2,.8,.2,1)}
-.letter-cat-button.is-loved .cat-tail{animation:cat-tail-happy .34s ease-in-out 4}
-.letter-cat-button.is-loved .cat-paw{animation:cat-wave-happy .36s ease-in-out 4}
-.letter-close{transition:transform .24s ease,background-color .24s ease,border-color .24s ease}
-.letter-close:hover{transform:rotate(90deg);background:rgba(255,255,255,.12);border-color:rgba(255,218,232,.55)}
-@keyframes cat-tail-happy{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(28deg)}}
-@keyframes cat-wave-happy{0%,100%{transform:rotate(0)}50%{transform:rotate(-34deg)}}
-@keyframes cat-happy{
- 0%,100%{transform:translateY(0) rotate(0) scale(1)}
- 24%{transform:translateY(-14px) rotate(-4deg) scale(1.055)}
- 48%{transform:translateY(0) rotate(3deg) scale(.99)}
- 72%{transform:translateY(-5px) rotate(-2deg) scale(1.025)}
-}
-@media(max-width:480px){
- .letter-inner{padding:19px 17px 16px}
- .letter-cat{width:148px;height:128px}
- .letter-copy{font-size:15px;margin-bottom:10px}
-}
-@media(prefers-reduced-motion:reduce){
- .letter-dialog,.letter-dialog::backdrop,.letter-close,.cat-reply{transition:none!important}
- .letter-cat-button .letter-cat,.letter-cat .cat-tail,.letter-cat .cat-paw,.letter-cat .cat-ear{animation:none!important}
 }
 
 
@@ -1127,7 +940,7 @@ const createBurst=(x,y)=>{
  if(!effectFrame)effectFrame=requestAnimationFrame(drawEffects);
 };
 document.addEventListener('pointerdown',event=>{
- if(event.button===0&&!reduced&&!document.hidden&&pageActive&&!event.target.closest('.control, .letter-cat-button'))createBurst(event.clientX,event.clientY);
+ if(event.button===0&&!reduced&&!document.hidden&&pageActive&&)createBurst(event.clientX,event.clientY);
 },{passive:true});
 const finePointer=matchMedia('(pointer: fine)');
 const renderTilt=()=>{

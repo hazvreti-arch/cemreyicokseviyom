@@ -282,7 +282,7 @@ body.motion-reduced .pause{display:none}
   .stage{width:min(85vw,900px);height:min(82svh,calc(var(--visual-height,100svh) - 50px));min-height:min(178px,calc(var(--visual-height,100svh) - 50px))}
   h1{letter-spacing:-.065em}
   .heart-markup{width:min(44vw,290px)}.frame{inset:1% 7%}.corner{width:20px;height:20px}
-  .control{width:42px;height:42px}
+  .control{width:44px;height:44px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -369,7 +369,7 @@ h1:after{
  backdrop-filter:none;-webkit-backdrop-filter:none;
 }
 .control:hover{border-color:rgba(255,216,232,.72);box-shadow:0 12px 38px rgba(0,0,0,.4),0 0 28px rgba(255,116,166,.16)}
-.pause{top:calc(var(--visual-top,0px) + var(--visual-height,100svh) - max(18px,var(--safe-b)) - 42px);left:calc(var(--visual-left,0px) + var(--visual-width,100vw) - max(18px,var(--safe-r)) - 42px);width:42px;height:42px;font-size:15px}
+.pause{top:calc(var(--visual-top,0px) + var(--visual-height,100svh) - max(18px,var(--safe-b)) - 44px);left:calc(var(--visual-left,0px) + var(--visual-width,100vw) - max(18px,var(--safe-r)) - 44px);width:44px;height:44px;font-size:15px}
 body.paused .pause{color:#ffc1d8;border-color:rgba(255,151,190,.58);background:rgba(80,35,64,.94)}
 .float{color:#ff9fbe;text-shadow:0 0 16px rgba(255,93,158,.48)}
 .float:nth-child(2n){color:#d6c2ff}
@@ -705,7 +705,7 @@ body.motion-reduced .stage:before{animation:none!important}
 <div class="copy" id="copy"><h1 id="message"><span class="first">cemreyi</span><span class="second">çok seviyorum <i class="heart-icon" aria-hidden="true">♥</i></span></h1></div>
 </div>
 </main>
-<button class="control pause" id="pause" type="button" aria-label="animasyon hareketini aç veya kapat" aria-pressed="false" title="animasyon hareketini aç veya kapat">Ⅱ</button>
+<button class="control pause" id="pause" type="button" aria-label="animasyonları duraklat" aria-controls="composition" aria-pressed="false" title="animasyonları duraklat">Ⅱ</button>
 <canvas class="burst-layer" id="bursts" aria-hidden="true"></canvas>
 <script>
 (()=>{
@@ -764,9 +764,10 @@ const resetParallax=()=>{
 };
 pause.addEventListener('click',()=>{
  userPaused=!userPaused;syncMotion();pause.textContent=userPaused?'▶':'Ⅱ';
- pause.setAttribute('aria-label','animasyon hareketini aç veya kapat');
+ const actionLabel=userPaused?'animasyonları sürdür':'animasyonları duraklat';
+ pause.setAttribute('aria-label',actionLabel);
  pause.setAttribute('aria-pressed',String(userPaused));
- pause.setAttribute('title','animasyon hareketini aç veya kapat');
+ pause.setAttribute('title',actionLabel);
 
 });
 const drawEffects=now=>{

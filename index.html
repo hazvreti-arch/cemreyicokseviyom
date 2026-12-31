@@ -619,6 +619,19 @@ body.motion-reduced .world-globe .globe-spin{animation:none!important}
 @media(max-height:520px) and (orientation:landscape){
  .world-orbits{width:min(80vh,420px)}
 }
+/* A single desktop-only satellite adds depth without extra mobile render work. */
+.world-orbits .orbit-satellite{
+ transform-box:view-box;
+ transform-origin:center;
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .world-orbits .orbit-satellite{animation:satellite-revolution 72s linear infinite}
+}
+@keyframes satellite-revolution{to{transform:rotate(360deg)}}
+@media(max-width:700px),(pointer:coarse){
+ .world-orbits .orbit-satellite{animation:none!important}
+}
+body.economy .orbit-satellite{animation:none!important}
 /* Economy mode keeps the planet alive, but at a slower cadence. */
 body.economy .world-globe .globe-spin{animation-duration:180s!important}
 body.economy .stars{animation-duration:24s!important}
@@ -734,6 +747,11 @@ body.motion-reduced .stage:before{animation:none!important}
  <circle class="orbit-node node-rose" cx="82" cy="248" r="4.4" fill="#fff0f5"/>
  <circle class="orbit-node node-gold" cx="608" cy="440" r="3.2" fill="#f1d3a6"/>
  <circle class="orbit-node node-lilac" cx="534" cy="104" r="3.7" fill="#d9caff"/>
+ <g class="orbit-satellite" aria-hidden="true">
+  <path d="M350 35 350 21" stroke="#ffeaf2" stroke-opacity=".62" stroke-width="1.2" stroke-linecap="round"/>
+  <circle cx="350" cy="35" r="4.2" fill="#fff4f8" stroke="#f7b8d0" stroke-width="1.4"/>
+  <circle cx="350" cy="35" r="1.4" fill="#fff"/>
+ </g>
 </svg>
 <div class="seal" aria-hidden="true"></div>
 <span class="moon-sigil" aria-hidden="true">☾</span>

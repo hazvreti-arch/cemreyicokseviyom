@@ -635,6 +635,10 @@ body.motion-reduced .stage:before{animation:none!important}
  .world-globe .globe-spin,.stars,.nebula:before,.stage:before{animation:none!important}
 }
 
+
+/* Keep the motion toggle's state perceivable without adding visual clutter. */
+.control[aria-pressed="true"]{border-color:rgba(255,224,237,.76);background:linear-gradient(145deg,rgba(111,56,88,.94),rgba(42,27,54,.94))}
+.control:focus-visible{outline:2px solid #ffe5ef;outline-offset:4px;box-shadow:0 0 0 6px rgba(255,160,195,.14)}
 </style>
 </head>
 <body>
@@ -746,7 +750,7 @@ body.motion-reduced .stage:before{animation:none!important}
 <div class="copy" id="copy"><h1 id="message"><span class="first">cemreyi</span><span class="second">çok seviyorum <i class="heart-icon" aria-hidden="true">♥</i></span></h1></div>
 </div>
 </main>
-<button class="control pause" id="pause" type="button" aria-label="animasyonları duraklat" aria-controls="composition" title="animasyonları duraklat">Ⅱ</button>
+<button class="control pause" id="pause" type="button" aria-label="animasyonları duraklat" aria-controls="composition" aria-pressed="false" title="animasyonları duraklat">Ⅱ</button>
 <canvas class="burst-layer" id="bursts" aria-hidden="true"></canvas>
 <script>
 (()=>{
@@ -807,6 +811,7 @@ pause.addEventListener('click',()=>{
  userPaused=!userPaused;syncMotion();pause.textContent=userPaused?'▶':'Ⅱ';
  const actionLabel=userPaused?'animasyonları sürdür':'animasyonları duraklat';
  pause.setAttribute('aria-label',actionLabel);
+ pause.setAttribute('aria-pressed',String(userPaused));
  pause.setAttribute('title',actionLabel);
 
 });

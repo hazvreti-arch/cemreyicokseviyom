@@ -532,7 +532,6 @@ body.economy .stage:before,
 body.economy .stage:after,
 body.economy .frame,
 body.economy .world-globe,
-body.economy .world-globe .globe-spin,
 body.economy .heart-markup,
 body.economy .heart-markup .stroke,
 body.economy .moon-sigil,
@@ -553,6 +552,16 @@ body.economy .moon-sigil{opacity:.82}
 body.economy .corner{opacity:.82}
 body.economy .spark{opacity:.78}
 body.economy .seal{opacity:.7}
+
+/* Low-power mode keeps one calm, transform-only globe rotation. */
+body.economy .world-globe .globe-spin{
+ animation:world-turn 240s linear infinite!important;
+}
+body.motion-reduced .world-globe .globe-spin,
+@media(prefers-reduced-motion:reduce){
+ body.economy .world-globe .globe-spin{animation:none!important}
+}
+
 
 /* One coherent orbital layer, plus a deliberately small motion budget on phones. */
 .world-orbits{

@@ -841,6 +841,13 @@ body.economy .orbit{opacity:.7}
 body.economy .spark{opacity:.78}
 body.economy .moon-sigil{opacity:.8}
 body.economy .float{display:none}
+
+/* Final cascade guard: later mobile art-direction rules must not restart
+   the star shimmer after economy mode has disabled ambient motion. */
+body.economy .stars{animation:none!important}
+body.economy .nebula:before,body.economy .nebula:after,
+body.economy .star-map,body.economy .world-globe .globe-spin,
+body.economy .world-orbits .orbit-satellite{animation:none!important}
 </style>
 </head>
 <body>

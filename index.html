@@ -817,6 +817,19 @@ body.motion-reduced .stage:before{animation:none!important}
  .letter-cat-button .letter-cat,.letter-cat .cat-tail,.letter-cat .cat-paw,.letter-cat .cat-ear{animation:none!important}
 }
 
+
+/* compact landscape: keep the message clear of browser chrome */
+@media(max-height:420px) and (orientation:landscape){
+ .stage{width:min(92vw,980px);height:min(86svh,calc(var(--visual-height,100svh) - 24px));min-height:0}
+ h1{font-size:clamp(1.75rem,6.2vw,3.6rem);line-height:.98;letter-spacing:-.06em}
+ .heart-markup{width:min(38vw,230px);opacity:.22}
+ .seal{width:min(48vw,340px)}
+ .frame{inset:0 9%}
+ .corner{width:17px;height:17px}
+ .moon-sigil{top:4%;font-size:17px}
+ .spark{display:none}
+ .float:nth-child(n+3){display:none}
+}
 </style>
 </head>
 <body>

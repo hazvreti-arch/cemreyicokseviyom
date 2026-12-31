@@ -672,11 +672,18 @@ body.motion-reduced .stage:before{animation:none!important}
   <stop offset=".42" stop-color="#ff9fc4" stop-opacity=".12"/>
   <stop offset="1" stop-color="#ff8fbd" stop-opacity="0"/>
  </radialGradient>
+ <radialGradient id="worldTerminator" cx="76%" cy="49%" r="68%">
+  <stop offset="0" stop-color="#070713" stop-opacity="0"/>
+  <stop offset=".55" stop-color="#080817" stop-opacity=".12"/>
+  <stop offset="1" stop-color="#05050d" stop-opacity=".78"/>
+ </radialGradient>
  <clipPath id="worldClip"><circle cx="210" cy="210" r="174"/></clipPath>
  </defs>
 <circle cx="210" cy="210" r="180" fill="url(#worldOcean)" stroke="#ffd8e8" stroke-opacity=".58" stroke-width="1.35"/>
 <g clip-path="url(#worldClip)">
  <circle cx="210" cy="210" r="174" fill="url(#worldLight)"/>
+ <circle cx="210" cy="210" r="174" fill="url(#worldTerminator)"/>
+ <path d="M76 142A174 174 0 0 1 234 37" fill="none" stroke="#fff0f6" stroke-opacity=".24" stroke-width="1.2"/>
  <g class="globe-spin">
   <g fill="none" stroke="#e7d3f5" stroke-opacity=".25" stroke-width="1">
    <ellipse cx="210" cy="210" rx="164" ry="54"/>
@@ -739,7 +746,7 @@ body.motion-reduced .stage:before{animation:none!important}
 <div class="copy" id="copy"><h1 id="message"><span class="first">cemreyi</span><span class="second">çok seviyorum <i class="heart-icon" aria-hidden="true">♥</i></span></h1></div>
 </div>
 </main>
-<button class="control pause" id="pause" type="button" aria-label="animasyonları duraklat" aria-controls="composition" aria-pressed="false" title="animasyonları duraklat">Ⅱ</button>
+<button class="control pause" id="pause" type="button" aria-label="animasyonları duraklat" aria-controls="composition" title="animasyonları duraklat">Ⅱ</button>
 <canvas class="burst-layer" id="bursts" aria-hidden="true"></canvas>
 <script>
 (()=>{
@@ -800,7 +807,6 @@ pause.addEventListener('click',()=>{
  userPaused=!userPaused;syncMotion();pause.textContent=userPaused?'▶':'Ⅱ';
  const actionLabel=userPaused?'animasyonları sürdür':'animasyonları duraklat';
  pause.setAttribute('aria-label',actionLabel);
- pause.setAttribute('aria-pressed',String(userPaused));
  pause.setAttribute('title',actionLabel);
 
 });

@@ -575,10 +575,8 @@ body.economy .corner{opacity:.82}
 body.economy .spark{opacity:.78}
 body.economy .seal{opacity:.7}
 
-/* Low-power mode keeps one calm, transform-only globe rotation. */
-body.economy .world-globe .globe-spin{
- animation:world-turn 240s linear infinite!important;
-}
+/* Low-power mode keeps the finished globe still; no hidden infinite loop. */
+body.economy .world-globe .globe-spin{animation:none!important}
 body.motion-reduced .world-globe .globe-spin{animation:none!important}
 @media(prefers-reduced-motion:reduce){
  body.economy .world-globe .globe-spin{animation:none!important}
@@ -645,10 +643,7 @@ body.motion-reduced .world-globe .globe-spin{animation:none!important}
  .world-orbits .orbit-satellite{animation:none!important}
 }
 body.economy .orbit-satellite{animation:none!important}
-/* Economy mode keeps the planet alive, but at a slower cadence. */
-body.economy .world-globe .globe-spin{animation-duration:180s!important}
-body.economy .stars{animation-duration:24s!important}
-body.economy .nebula:before{animation-duration:78s!important}
+/* Economy mode has no ambient animation-duration overrides. */
 /* Preserve the pause control and every motion preference. */
 body.paused .world-globe .globe-spin,
 body.paused .stars,

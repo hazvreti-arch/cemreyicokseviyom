@@ -660,6 +660,19 @@ body.motion-reduced .stage:before{animation:none!important}
 @media (max-width:700px),(pointer:coarse){
  .stage{transform:none!important}
 }
+
+/* Keep the composition sized to the visible viewport during pinch zoom and
+   browser-chrome changes; vw alone follows the layout viewport. */
+main{container-type:inline-size}
+.stage{width:min(94%,1040px)}
+@media(max-width:700px),(pointer:coarse){.stage{width:97%}}
+@media(max-width:480px){.stage{width:99%}}
+@media(max-height:520px) and (orientation:landscape){.stage{width:min(85%,900px)}}
+@supports(width:1cqw){
+ h1{font-size:clamp(1rem,8.9cqw,7.6rem)}
+ @media(max-width:480px){h1{font-size:clamp(1rem,9.6cqw,3.1rem)}}
+ @media(max-height:520px) and (orientation:landscape){h1{font-size:clamp(1.2rem,6.4vh,3.55rem)}}
+}
 </style>
 </head>
 <body>

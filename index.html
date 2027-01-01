@@ -21,6 +21,7 @@
   --safe-r:env(safe-area-inset-right,0px);
   --safe-b:env(safe-area-inset-bottom,0px);
   --safe-l:env(safe-area-inset-left,0px);
+  --stage-room:calc(var(--visual-height,100svh) - max(18px,var(--safe-t)) - max(18px,var(--safe-b)) - 20px);
 }
 *{box-sizing:border-box}
 html,body{
@@ -108,8 +109,8 @@ main{
 .stage{
   position:relative;isolation:isolate;display:grid;place-items:center;
   width:min(94vw,1040px);
-  height:min(80svh,calc(var(--visual-height,100svh) - 68px),760px);
-  min-height:min(238px,calc(var(--visual-height,100svh) - 68px));
+  height:min(80svh,var(--stage-room),760px);
+  min-height:min(238px,var(--stage-room));
 }
 .stage:before{
   content:"";position:absolute;z-index:-4;inset:9% 12%;border-radius:50%;
@@ -247,7 +248,7 @@ body.paused *,body.paused *:before,body.paused *:after{animation-play-state:paus
 @keyframes float-away{0%{opacity:0;transform:translate3d(0,0,0) rotate(-12deg) scale(.75)}12%{opacity:.45}82%{opacity:.43}100%{opacity:0;transform:translate3d(var(--drift,22px),-116svh,0) rotate(38deg) scale(1.04)}}
 .burst-layer{position:fixed;z-index:12;top:var(--visual-top,0px);left:var(--visual-left,0px);width:var(--visual-width,100vw);height:var(--visual-height,100svh);display:block;overflow:hidden;pointer-events:none}
 @media(max-width:700px),(pointer:coarse){
-  .stage{width:97vw;height:min(70svh,calc(var(--visual-height,100svh) - 72px),570px);min-height:min(228px,calc(var(--visual-height,100svh) - 72px))}
+  .stage{width:97vw;height:min(70svh,var(--stage-room),570px);min-height:min(228px,var(--stage-room))}
   .orbit.two{opacity:.72}.orbit.three{opacity:.38}
   .heart-markup{width:min(73vw,390px)}
   .spark.s2,.spark.s3{display:none}
@@ -255,14 +256,14 @@ body.paused *,body.paused *:before,body.paused *:after{animation-play-state:paus
   .nebula:after{display:none}
 }
 @media(max-width:480px){
-  .stage{width:99vw;height:min(66svh,calc(var(--visual-height,100svh) - 72px),450px);min-height:min(210px,calc(var(--visual-height,100svh) - 72px))}
+  .stage{width:99vw;height:min(66svh,var(--stage-room),450px);min-height:min(210px,var(--stage-room))}
   h1{letter-spacing:-.067em}
   .heart-markup{width:79vw}.frame{inset:7% 0}.corner{width:24px;height:24px}
   .orbit.one{width:105%}.orbit.two{width:83%;height:82%}
 }
 @media(max-height:520px) and (orientation:landscape){
   main{padding-top:max(10px,var(--safe-t));padding-bottom:max(10px,var(--safe-b))}
-  .stage{width:min(85vw,900px);height:min(82svh,calc(var(--visual-height,100svh) - 50px));min-height:min(178px,calc(var(--visual-height,100svh) - 50px))}
+  .stage{width:min(85vw,900px);height:min(82svh,var(--stage-room));min-height:min(178px,var(--stage-room))}
   h1{letter-spacing:-.065em}
   .heart-markup{width:min(44vw,290px)}.frame{inset:1% 7%}.corner{width:20px;height:20px}
   }
@@ -450,14 +451,14 @@ main{padding-left:max(12px,var(--safe-l));padding-right:max(12px,var(--safe-r))}
  .nebula:before{animation-duration:58s!important}
 }
 @media(max-width:480px){
- .stage{width:100%;height:min(66svh,calc(var(--visual-height,100svh) - 72px),450px);min-height:min(210px,calc(var(--visual-height,100svh) - 72px))}
+ .stage{width:100%;height:min(66svh,var(--stage-room),450px);min-height:min(210px,var(--stage-room))}
  .world-globe{width:min(100%,360px);max-height:76%}
  .frame{inset:11% 6%}
  .copy{padding-inline:0}
 }
 @media(max-height:520px) and (orientation:landscape){
  main{padding-left:max(12px,var(--safe-l));padding-right:max(12px,var(--safe-r))}
- .stage{width:min(100%,900px);height:min(82svh,calc(var(--visual-height,100svh) - 50px));min-height:min(178px,calc(var(--visual-height,100svh) - 50px))}
+ .stage{width:min(100%,900px);height:min(82svh,var(--stage-room));min-height:min(178px,var(--stage-room))}
  .world-globe{width:min(52vh,300px);max-height:78%}
 }
 @media(prefers-reduced-motion:reduce){
@@ -550,7 +551,7 @@ body.motion-reduced .stage:before{animation:none!important}
 
 /* compact landscape: keep the message clear of browser chrome */
 @media(max-height:420px) and (orientation:landscape){
- .stage{width:min(92vw,980px);height:min(86svh,calc(var(--visual-height,100svh) - 24px));min-height:0}
+ .stage{width:min(92vw,980px);height:min(86svh,var(--stage-room));min-height:0}
  h1{font-size:clamp(1.75rem,6.2vw,3.6rem);line-height:.98;letter-spacing:-.06em}
  .heart-markup{width:min(38vw,230px);opacity:.22}
  .seal{width:min(48vw,340px)}

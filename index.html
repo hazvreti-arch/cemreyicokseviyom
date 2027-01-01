@@ -939,3 +939,15 @@ syncViewport();syncPreference();
 </script>
 </body>
 </html>
+
+/* Low-power profile: retain the globe's slow rotation, but stop secondary ambient loops. */
+@media (prefers-reduced-motion:no-preference){
+  body.motion-lite .world-globe{animation:none!important;opacity:.82}
+  body.motion-lite .star-map,
+  body.motion-lite .nebula:before,
+  body.motion-lite .stage:before{animation:none!important}
+  body.motion-lite .seal{animation:none!important;opacity:.7}
+  body.motion-lite .moon-sigil{animation:none!important;opacity:.8}
+  body.motion-lite .spark{animation:none!important;opacity:.78}
+  body.motion-lite .float{display:none!important;animation:none!important}
+}

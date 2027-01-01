@@ -647,6 +647,12 @@ body.motion-reduced .stage:before{animation:none!important}
   body.motion-lite .spark{animation:none!important;opacity:.78}
   body.motion-lite .float{display:none!important;animation:none!important}
 }
+
+/* Keep the headline optically centered on touch layouts. The former negative
+   stage offset shifted the message itself, not just its decorative artwork. */
+@media (max-width:700px),(pointer:coarse){
+ .stage{transform:none!important}
+}
 </style>
 </head>
 <body>

@@ -511,6 +511,11 @@ body.motion-reduced .spark{opacity:.78}
 .world-orbits .orbit-glint{
  fill:none;stroke:rgba(255,232,240,.78);stroke-width:1.5;
  stroke-linecap:round;stroke-dasharray:38 1300;opacity:.72;
+ animation:orbit-glint-breathe 6.4s ease-in-out infinite;
+}
+@keyframes orbit-glint-breathe{
+ 0%,100%{opacity:.34}
+ 50%{opacity:.96}
 }
 .world-orbits .orbit-node{stroke:rgba(255,245,249,.72);stroke-width:1;vector-effect:non-scaling-stroke}
 .world-orbits .node-gold{stroke:#f1d3a6}
@@ -637,7 +642,9 @@ body.motion-reduced .stage:before{animation:none!important}
 @media (prefers-reduced-motion:no-preference){
   body.motion-lite .world-globe{animation:none!important;opacity:.82}
   body.motion-lite .world-globe .globe-spin{animation-duration:132s!important}
-  body.motion-lite .world-orbits .orbit-satellite{animation:none!important}
+  body.motion-lite .world-orbits .orbit-satellite,
+  body.motion-lite .world-orbits .orbit-glint{animation:none!important}
+  body.motion-lite .world-orbits .orbit-glint{opacity:.72}
   body.motion-lite .stars{animation:none!important;opacity:.88}
   body.motion-lite .star-map,
   body.motion-lite .nebula:before,

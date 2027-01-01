@@ -769,6 +769,11 @@ const resizeBurstCanvas=(width,height)=>{
  dirtyReady=false;
  burstContext.setTransform(dpr,0,0,dpr,0,0);
 };
+const releaseBurstSurface=()=>{
+ if(!burstContext)return;
+ if(burstLayer.width!==1||burstLayer.height!==1){burstLayer.width=1;burstLayer.height=1;}
+ canvasDpr=1;canvasReady=false;dirtyReady=false;
+};
 const clearEffects=()=>{
  effects.length=0;
  if(effectFrame)cancelAnimationFrame(effectFrame);
@@ -776,7 +781,7 @@ const clearEffects=()=>{
  if(burstContext&&dirtyReady){
   burstContext.clearRect(dirtyLeft,dirtyTop,dirtyRight-dirtyLeft,dirtyBottom-dirtyTop);
  }
- dirtyReady=false;
+ releaseBurstSurface();
 };
 const syncViewport=()=>{
  if(document.hidden||!pageActive||viewportFrame)return;
@@ -850,7 +855,7 @@ const drawEffects=now=>{
   dirtyLeft=nextLeft;dirtyTop=nextTop;dirtyRight=nextRight;dirtyBottom=nextBottom;dirtyReady=true;
  }
  if(active&&effects.length)effectFrame=requestAnimationFrame(drawEffects);
- else{lastEffectFrame=0}
+ else{lastEffectFrame=0;releaseBurstSurface()}
 };
 const createBurst=(x,y)=>{
  if(reduced||document.hidden||!pageActive||userPaused)return;

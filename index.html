@@ -233,7 +233,6 @@ body.paused *,body.paused *:before,body.paused *:after{animation-play-state:paus
 body.economy .orbit.two,body.economy .orbit.three,body.economy .spark,body.economy .stars{animation-play-state:paused}
 body.economy .float:nth-child(n+3){display:none}
 body.economy .orbit.three{opacity:.3}
-body.motion-reduced @keyframes frame-arrive{from{opacity:0;transform:rotate(-3deg) scale(.93)}to{opacity:1;transform:rotate(-3deg) scale(1)}}
 @keyframes orbit-arrive{from{opacity:0;scale:.84}to{opacity:1;scale:1}}@keyframes orbit-spin{to{rotate:360deg}}@keyframes orbit-spin-back{to{rotate:-360deg}}
 @keyframes seal-in{from{opacity:0;scale:.92}to{opacity:1;scale:1}}
 @keyframes seal-glow{from{opacity:0;scale:.7}to{opacity:1;scale:1}}
@@ -516,8 +515,6 @@ body.motion-reduced .heart-markup{opacity:.24;scale:1}
 body.motion-reduced .heart-markup .stroke{stroke-dashoffset:0}
 body.motion-reduced .corner{opacity:.82}
 body.motion-reduced .spark{opacity:.78}
-body.motion-reduced 
-
 /* Low-power devices: skip every non-essential loop, but keep the finished scene visible. */
 body.economy .nebula:before,
 body.economy .nebula:after,

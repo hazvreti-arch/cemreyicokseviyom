@@ -21,7 +21,7 @@
   --safe-r:env(safe-area-inset-right,0px);
   --safe-b:env(safe-area-inset-bottom,0px);
   --safe-l:env(safe-area-inset-left,0px);
-  --stage-room:calc(var(--visual-height,100svh) - max(18px,var(--safe-t)) - max(18px,var(--safe-b)) - 20px);
+  --stage-room:max(0px,calc(var(--visual-height,100svh) - max(18px,var(--safe-t)) - max(18px,var(--safe-b)) - 20px));
 }
 *{box-sizing:border-box}
 html,body{

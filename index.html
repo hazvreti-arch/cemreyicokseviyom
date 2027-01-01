@@ -230,9 +230,6 @@ h1:after{
 }
 .float:nth-child(2n){color:#d6c2ff}.float:nth-child(3n){color:#f0d0a2}
 body.paused *,body.paused *:before,body.paused *:after{animation-play-state:paused!important}
-body.economy .orbit.two,body.economy .orbit.three,body.economy .spark,body.economy .stars{animation-play-state:paused}
-body.economy .float:nth-child(n+3){display:none}
-body.economy .orbit.three{opacity:.3}
 @keyframes orbit-arrive{from{opacity:0;scale:.84}to{opacity:1;scale:1}}@keyframes orbit-spin{to{rotate:360deg}}@keyframes orbit-spin-back{to{rotate:-360deg}}
 @keyframes seal-in{from{opacity:0;scale:.92}to{opacity:1;scale:1}}
 @keyframes seal-glow{from{opacity:0;scale:.7}to{opacity:1;scale:1}}
@@ -251,7 +248,7 @@ body.economy .orbit.three{opacity:.3}
 .burst-layer{position:fixed;z-index:12;top:var(--visual-top,0px);left:var(--visual-left,0px);width:var(--visual-width,100vw);height:var(--visual-height,100svh);display:block;overflow:hidden;pointer-events:none}
 @media(max-width:700px),(pointer:coarse){
   .stage{width:97vw;height:min(70svh,calc(var(--visual-height,100svh) - 72px),570px);min-height:min(228px,calc(var(--visual-height,100svh) - 72px))}
-  .orbit.two,.orbit.three{animation:none}.orbit.two{opacity:.72}.orbit.three{opacity:.38}
+  .orbit.two{opacity:.72}.orbit.three{opacity:.38}
   .heart-markup{width:min(73vw,390px)}
   .spark.s2,.spark.s3{display:none}
   .float:nth-child(n+4){display:none}.float{animation-duration:38s}
@@ -449,7 +446,6 @@ main{padding-left:max(12px,var(--safe-l));padding-right:max(12px,var(--safe-r))}
  .world-globe{width:min(100%,390px);max-height:78%}
  .heart-markup{width:min(73vw,390px);max-width:100%}
  .frame{inset:10% 5%}
- .star-map{animation:none}
  .world-globe .globe-spin{animation-duration:112s!important}
  .nebula:before{animation-duration:58s!important}
 }
@@ -467,37 +463,6 @@ main{padding-left:max(12px,var(--safe-l));padding-right:max(12px,var(--safe-r))}
 @media(prefers-reduced-motion:reduce){
  .world-globe,.world-globe .globe-spin,.nebula:before,.star-map,.stars,.seal,.stage:before{animation:none!important}
 }
-/* touch devices: keep the globe as the single ambient motion */
-@media(max-width:700px),(pointer:coarse){
- .world-globe{animation:none;opacity:.84}
- .nebula:after{animation:none!important}
- .stars,.star-map,.seal,.stage:before,.moon-sigil,.float,.heart-icon{animation:none!important}
- .stars{opacity:.9}
- .seal{opacity:.7}
- .stage:before{opacity:.72}
- .moon-sigil{opacity:.82}
- .float{display:none}
- .spark{animation:none;opacity:.78}
- .grain{opacity:.045}
-}
-body.economy .star-map,
-body.economy .seal,
-body.economy .stage:before{animation-play-state:paused}
-
-
-/* Touch screens: keep only the slow globe rotation as ambient motion.
-   The nebula's large radial field is static on mobile to avoid a second
-   continuously composited layer and unnecessary battery use. */
-@media(max-width:700px),(pointer:coarse){
- .nebula:before{
-  animation:none!important;
-  transform:translate3d(-16%,-10%,0) rotate(-15deg);
- }
- .nebula:after{display:none!important;animation:none!important}
- .world-globe{animation:none!important}
- .world-orbits .orbit-satellite{animation:none!important}
-}
-
 /* Reduced-motion users must see the finished composition, not a paused intro frame. */
 body.motion-reduced *,
 body.motion-reduced *::before,
@@ -515,48 +480,6 @@ body.motion-reduced .heart-markup{opacity:.24;scale:1}
 body.motion-reduced .heart-markup .stroke{stroke-dashoffset:0}
 body.motion-reduced .corner{opacity:.82}
 body.motion-reduced .spark{opacity:.78}
-/* Low-power devices: skip every non-essential loop, but keep the finished scene visible. */
-body.economy .nebula:before,
-body.economy .nebula:after,
-body.economy .stars,
-body.economy .star-map,
-body.economy .seal,
-body.economy .stage:before,
-body.economy .stage:after,
-body.economy .frame,
-body.economy .orbit.one,
-body.economy .world-globe,
-body.economy .heart-markup,
-body.economy .heart-markup .stroke,
-body.economy .moon-sigil,
-body.economy .corner,
-body.economy .spark,
-body.economy .float,
-body.economy h1,
-body.economy h1:after,
-body.economy .heart-icon{animation:none!important}
-body.economy h1{opacity:1;transform:none}
-body.economy h1:after{transform:scaleX(1)}
-body.economy .frame{opacity:1;transform:rotate(-3deg) scale(1)}
-body.economy .orbit.one{opacity:.72}
-body.economy .stage:after{opacity:1}
-body.economy .world-globe{opacity:.84}
-body.economy .heart-markup{opacity:.22}
-body.economy .heart-markup .stroke{stroke-dashoffset:0}
-body.economy .moon-sigil{opacity:.82}
-body.economy .corner{opacity:.82}
-body.economy .spark{opacity:.78}
-body.economy .seal{opacity:.7}
-
-/* Low-power mode keeps the finished globe still; no hidden infinite loop. */
-body.economy .world-globe .globe-spin{animation:none!important}
-body.motion-reduced .world-globe .globe-spin{animation:none!important}
-@media(prefers-reduced-motion:reduce){
- body.economy .world-globe .globe-spin{animation:none!important}
-}
-
-
-
 /* Atmospheric depth: layered rim and restrained inner light, no extra render loop. */
 .world-globe{outline:1px solid rgba(255,226,239,.1);outline-offset:10px}
 @media(max-width:700px),(pointer:coarse){
@@ -594,7 +517,7 @@ body.motion-reduced .world-globe .globe-spin{animation:none!important}
 @media(max-width:700px),(pointer:coarse){
  .world-orbits{width:min(110vw,460px);opacity:.76}
  .world-globe .globe-spin{animation-duration:112s!important}
- .stars{animation:none!important;opacity:.94}
+ .stars{opacity:.94}
  .nebula:before{animation-duration:58s!important}
 }
 @media(max-width:480px){
@@ -612,11 +535,6 @@ body.motion-reduced .world-globe .globe-spin{animation:none!important}
  .world-orbits .orbit-satellite{animation:satellite-revolution 72s linear infinite}
 }
 @keyframes satellite-revolution{to{transform:rotate(360deg)}}
-@media(max-width:700px),(pointer:coarse){
- .world-orbits .orbit-satellite{animation:none!important}
-}
-body.economy .orbit-satellite{animation:none!important}
-/* Economy mode has no ambient animation-duration overrides. */
 /* Preserve the pause control and every motion preference. */
 body.paused .world-globe .globe-spin,
 body.paused .stars,
@@ -643,25 +561,38 @@ body.motion-reduced .stage:before{animation:none!important}
  .float:nth-child(n+3){display:none}
 }
 
-/* Static ambient scene on touch and constrained devices: preserve the artwork, stop idle motion. */
-body.economy .nebula:before,body.economy .nebula:after,body.economy .stars,body.economy .star-map,
-body.economy .stage:before,body.economy .seal,body.economy .orbit,body.economy .spark,
-body.economy .moon-sigil,body.economy .heart-icon,body.economy .float{animation:none!important}
-body.economy .stars,body.economy .star-map{opacity:.82}
-body.economy .seal{opacity:.8}
-body.economy .orbit{opacity:.7}
-body.economy .spark{opacity:.78}
-body.economy .moon-sigil{opacity:.8}
-body.economy .float{display:none}
 
-/* Final cascade guard: later mobile art-direction rules must not restart
-   the star shimmer after economy mode has disabled ambient motion. */
-body.economy .stars{animation:none!important}
-body.economy .nebula:before,body.economy .nebula:after,
-body.economy .star-map,body.economy .world-globe .globe-spin,
-body.economy .world-orbits .orbit-satellite{animation:none!important}
+/* Living motion system: keep the globe, orbit, stars and heart streams alive on touch. */
+@media(prefers-reduced-motion:no-preference) and (max-width:700px),
+      (prefers-reduced-motion:no-preference) and (pointer:coarse){
+ .world-globe{animation:world-aura 11s ease-in-out infinite!important;opacity:.86}
+ .world-globe .globe-spin{animation:world-turn 82s linear infinite!important}
+ .world-orbits .orbit-satellite{animation:satellite-revolution 68s linear infinite!important}
+ .orbit.two{animation:orbit-arrive 1.45s cubic-bezier(.16,.8,.2,1) .48s both,orbit-spin-back 138s linear 1.95s infinite!important}
+ .orbit.three{animation:orbit-arrive 1.5s cubic-bezier(.16,.8,.2,1) .62s both,orbit-spin 176s linear 2.1s infinite!important}
+ .stars{animation:star-glimmer 14s ease-in-out 1s infinite alternate!important;opacity:.94}
+ .star-map{animation:map-drift 48s ease-in-out infinite alternate!important}
+ .nebula:before{animation:nebula-drift 54s ease-in-out 1.5s infinite alternate!important}
+ .nebula:after{display:block!important;animation:nebula-drift 68s ease-in-out -17s infinite alternate-reverse!important}
+ .stage:before{animation:heart-halo 8.5s ease-in-out 2.2s infinite!important}
+ .seal{animation:seal-glow 1.5s ease-out .7s both,heart-halo 9s ease-in-out 2.3s infinite!important}
+ .moon-sigil{animation:spark-in 1s ease-out 1.08s forwards,moon-breathe 6.5s ease-in-out 2s infinite!important}
+ .heart-icon{animation:heart-pulse 3.9s ease-in-out 2.4s infinite!important}
+ .spark{display:block!important;animation:spark-in .8s ease-out 1.25s both,spark-float 6.8s ease-in-out 2.1s infinite!important}
+ .float{display:block!important;animation:float-away var(--duration,38s) var(--delay,0s) linear infinite!important}
+ .grain{opacity:.045}
+}
+/* Constrained hardware still gets the same scene, just with gentler pacing. */
+@media(prefers-reduced-motion:no-preference){
+ body.motion-lite .world-globe .globe-spin{animation-duration:132s!important}
+ body.motion-lite .world-orbits .orbit-satellite{animation-duration:112s!important}
+ body.motion-lite .stars{animation-duration:22s!important}
+ body.motion-lite .star-map{animation-duration:76s!important}
+ body.motion-lite .nebula:before{animation-duration:82s!important}
+ body.motion-lite .nebula:after{animation-duration:96s!important}
+ body.motion-lite .float{animation-duration:48s!important}
+}
 
-/* Economy mode stays fully static after its finished-state rules above. */
 </style>
 </head>
 <body>
@@ -678,6 +609,8 @@ body.economy .world-orbits .orbit-satellite{animation:none!important}
 <span class="float" style="--x:26%;--size:13px;--duration:28s;--delay:-6s;--drift:-18px">✧</span>
 <span class="float" style="--x:75%;--size:19px;--duration:34s;--delay:-22s;--drift:21px">♥</span>
 <span class="float" style="--x:92%;--size:13px;--duration:30s;--delay:-15s;--drift:-23px">✦</span>
+<span class="float" style="--x:43%;--size:15px;--duration:39s;--delay:-19s;--drift:16px">♡</span>
+<span class="float" style="--x:63%;--size:17px;--duration:42s;--delay:-28s;--drift:-19px">♥</span>
 </div>
 <main id="stage">
 <div class="stage" id="composition">
@@ -797,7 +730,7 @@ const getBurstContext=()=>{
  return burstContext;
 };
 let effects=[],effectFrame=0,lastEffectFrame=0,canvasDpr=1,canvasWidth=0,canvasHeight=0,dirtyLeft=0,dirtyTop=0,dirtyRight=0,dirtyBottom=0,dirtyReady=false;
-if(lowPower||coarse.matches)body.classList.add('economy');
+if(lowPower)body.classList.add('motion-lite');
 const resizeBurstCanvas=(width,height)=>{
  if(!burstContext)return;
  const dpr=Math.min(window.devicePixelRatio||1,(coarse.matches||lowPower)?1.25:1.5);

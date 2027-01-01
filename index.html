@@ -137,7 +137,7 @@ main{
 }
 .orbit.three{
   width:108%;height:34%;border-color:rgba(239,208,160,.28);transform:rotate(9deg);
-  animation:orbit-arrive 1.5s cubic-bezier(.16,.8,.2,1) .62s both;
+  animation:orbit-arrive 1.5s cubic-bezier(.16,.8,.2,1) .62s both,orbit-spin 164s linear 2.1s infinite;
 }
 .orbit:before,.orbit:after{
   content:"";position:absolute;border-radius:50%;width:8px;height:8px;background:#ffe9f0;
@@ -586,6 +586,7 @@ body.motion-reduced .stage:before{animation:none!important}
 /* Constrained hardware still gets the same scene, just with gentler pacing. */
 @media(prefers-reduced-motion:no-preference){
  body.motion-lite .world-globe .globe-spin{animation-duration:132s!important}
+ body.motion-lite .orbit.three{animation-duration:1.5s,220s!important}
  body.motion-lite .world-orbits .orbit-satellite{animation-duration:112s!important}
  body.motion-lite .stars{animation-duration:22s!important}
  body.motion-lite .star-map{animation-duration:76s!important}

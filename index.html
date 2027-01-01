@@ -622,22 +622,6 @@ body.motion-reduced .stage:before{animation:none!important}
 }
 
 
-/* Low-power touch devices: re-apply the gentler cadence after the touch-motion layer. */
-@media (prefers-reduced-motion:no-preference) and (max-width:700px),
-       (prefers-reduced-motion:no-preference) and (pointer:coarse){
-  body.motion-lite .world-globe{animation-duration:16s!important}
-  body.motion-lite .world-globe .globe-spin{animation-duration:132s!important}
-  body.motion-lite .world-orbits .orbit-satellite{animation-duration:112s!important}
-  body.motion-lite .stars{animation-duration:22s!important}
-  body.motion-lite .star-map{animation-duration:76s!important}
-  body.motion-lite .nebula:before{animation-duration:82s!important}
-  body.motion-lite .stage:before{animation-duration:13s!important}
-  body.motion-lite .seal{animation-duration:1.5s,13s!important}
-  body.motion-lite .moon-sigil{animation-duration:1s,8.5s!important}
-  body.motion-lite .heart-icon{animation-duration:5.2s!important}
-  body.motion-lite .float{animation-duration:48s!important}
-}
-
 /* Low-power profile: retain only the globe's slow rotation; freeze ambient loops. */
 @media (prefers-reduced-motion:no-preference){
   body.motion-lite .world-globe{animation:none!important;opacity:.82}

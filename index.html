@@ -941,7 +941,24 @@ if(finePointer.matches&&!lowPower){
  },{passive:true});
 }
 addEventListener('resize',syncViewport,{passive:true});
-addEventListener('orientationchange',syncViewport,{passive:true});
+/* Rotation can fire before mobile browser chrome has settled its final viewport.
+   Re-read VisualViewport on the next two frames so the scene recentres on the
+   final orientation without introducing a polling loop. */
+let rotationFrame=0;
+const settleViewportAfterRotation=()=>{
+ if(rotationFrame)cancelAnimationFrame(rotationFrame);
+ syncViewport();
+ rotationFrame=requestAnimationFrame(()=>{
+  rotationFrame=requestAnimationFrame(()=>{
+   rotationFrame=0;
+   syncViewport();
+  });
+ });
+};
+addEventListener('orientationchange',settleViewportAfterRotation,{passive:true});
+if(screen.orientation&&screen.orientation.addEventListener){
+ screen.orientation.addEventListener('change',settleViewportAfterRotation,{passive:true});
+}
 if(window.visualViewport){
  visualViewport.addEventListener('resize',syncViewport,{passive:true});
  visualViewport.addEventListener('scroll',syncViewport,{passive:true});
@@ -951,8 +968,8 @@ else if(motion.addListener)motion.addListener(syncPreference);
 document.addEventListener('visibilitychange',()=>{syncMotion();if(document.hidden)clearEffects();else syncViewport()});
 addEventListener('pagehide',()=>{
  pageActive=false;
- if(viewportFrame)cancelAnimationFrame(viewportFrame);if(pointerFrame)cancelAnimationFrame(pointerFrame);
- viewportFrame=0;pointerFrame=0;clearEffects();syncMotion();
+ if(viewportFrame)cancelAnimationFrame(viewportFrame);if(pointerFrame)cancelAnimationFrame(pointerFrame);if(rotationFrame)cancelAnimationFrame(rotationFrame);
+ viewportFrame=0;pointerFrame=0;rotationFrame=0;clearEffects();syncMotion();
 });
 addEventListener('pageshow',()=>{pageActive=true;syncViewport();syncMotion()});
 syncViewport();syncPreference();

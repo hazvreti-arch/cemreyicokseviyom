@@ -595,6 +595,27 @@ body.motion-reduced .stage:before{animation:none!important}
  body.motion-lite .float{animation-duration:48s!important}
 }
 
+
+/* Short viewports: keep the complete single-message composition inside the visible area. */
+@media(max-height:420px){
+ main{padding-top:max(8px,var(--safe-t));padding-bottom:max(8px,var(--safe-b))}
+ .stage{height:min(72svh,var(--stage-room));min-height:0}
+ h1{font-size:clamp(1.55rem,7.2vw,3.1rem);line-height:1;letter-spacing:-.055em}
+ .world-globe{width:min(58vw,270px);max-height:72%}
+ .heart-markup{width:min(48vw,230px);max-height:68%}
+ .seal{width:min(52vw,300px)}
+ .frame{inset:2% 9%}
+ .corner{width:18px;height:18px}
+ .spark{display:none}
+ .float:nth-child(n+3){display:none}
+}
+@media(max-height:420px) and (max-width:420px){
+ .stage{width:100%;height:min(70svh,var(--stage-room))}
+ h1{font-size:clamp(1.45rem,7.8vw,2.2rem)}
+ .world-globe{width:min(62vw,220px)}
+ .heart-markup{width:min(52vw,190px)}
+}
+
 </style>
 </head>
 <body>

@@ -589,7 +589,7 @@ body.motion-reduced .stage:before{animation:none!important}
 }
 /* Constrained hardware gets only the globe's very slow rotation. */
 @media(prefers-reduced-motion:no-preference){
- body.motion-lite .world-globe .globe-spin{animation-duration:132s!important}
+ body.motion-lite .world-globe .globe-spin{animation-duration:180s!important}
  body.motion-lite .orbit.three{animation-duration:1.5s,220s!important}
  body.motion-lite .world-orbits .orbit-satellite{animation-duration:112s!important}
  body.motion-lite .stars{animation-duration:22s!important}
@@ -624,7 +624,7 @@ body.motion-reduced .stage:before{animation:none!important}
 /* Low-power profile: retain only the globe's slow rotation; freeze ambient loops. */
 @media (prefers-reduced-motion:no-preference){
   body.motion-lite .world-globe{animation:none!important;opacity:.82}
-  body.motion-lite .world-globe .globe-spin{animation-duration:132s!important}
+  body.motion-lite .world-globe .globe-spin{animation-duration:180s!important}
   body.motion-lite .world-orbits .orbit-satellite,
   body.motion-lite .world-orbits .orbit-glint{animation:none!important}
   body.motion-lite .world-orbits .orbit-glint{animation:none!important;opacity:.72}

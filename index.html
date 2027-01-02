@@ -415,7 +415,8 @@ h1 .first,h1 .second{font-size:1em;line-height:inherit}
  animation:world-aura 9s ease-in-out infinite;
 }
 .world-globe .globe-spin{transform-origin:210px 210px;animation:world-turn 150s linear infinite}
-.heart-markup{z-index:2;opacity:.24;filter:drop-shadow(0 0 14px rgba(255,100,157,.12))}
+/* Avoid a full-SVG blur surface; the existing gradient stroke keeps the heart readable. */
+.heart-markup{z-index:2;opacity:.24;filter:none}
 .moon-sigil,.corner,.spark{z-index:4}
 .copy{z-index:5}
 @keyframes world-turn{to{transform:rotate(360deg)}}

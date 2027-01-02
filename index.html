@@ -37,7 +37,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
 body{
   isolation:isolate;color:var(--ink);background:var(--bg);
   -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
-  user-select:none;touch-action:manipulation;
+  touch-action:manipulation;
 }
 button{font:inherit}
 .void,.nebula,.stars,.star-map,.grain,.floating{
@@ -193,7 +193,7 @@ main{
 .spark.s3{bottom:18%;left:22%;font-size:13px;animation-delay:1.5s,2.55s}.spark.s4{bottom:17%;right:20%;font-size:20px;animation-delay:1.35s,2.3s}
 .copy{
   position:relative;z-index:5;width:100%;display:grid;place-items:center;padding:20px 8px;
-  pointer-events:auto;transform:translate3d(var(--copy-x,0px),var(--copy-y,0px),0);
+  pointer-events:auto;user-select:text;-webkit-user-select:text;transform:translate3d(var(--copy-x,0px),var(--copy-y,0px),0);
 }
 h1{
   position:relative;display:grid;place-items:center;gap:.035em;max-width:100%;margin:0;

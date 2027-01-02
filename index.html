@@ -661,6 +661,9 @@ main{container-type:inline-size}
 /* Keep the full-screen grain out of blend compositing on mobile GPUs. */
 .grain{mix-blend-mode:normal;opacity:.045}
 @media(min-width:701px) and (pointer:fine){.grain{opacity:.055}}
+
+/* Skip the decorative full-viewport grain paint layer on constrained devices. */
+@media(prefers-reduced-motion:no-preference){body.motion-lite .grain{display:none!important}}
 </style>
 </head>
 <body>

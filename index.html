@@ -568,27 +568,25 @@ body.motion-reduced .stage:before{animation:none!important}
 }
 
 
-/* Living motion system: keep the globe, orbit, stars and heart streams alive on touch. */
+/* Touch layouts keep a restrained motion budget: one slow globe turn,
+   one orbit glint and one gentle heart pulse. All ambient loops stay static. */
 @media(prefers-reduced-motion:no-preference) and (max-width:700px),
       (prefers-reduced-motion:no-preference) and (pointer:coarse){
- .world-globe{animation:world-aura 11s ease-in-out infinite!important;opacity:.86}
- .world-globe .globe-spin{animation:world-turn 82s linear infinite!important}
- .world-orbits .orbit-satellite{animation:satellite-revolution 68s linear infinite!important}
- .orbit.two{animation:orbit-arrive 1.45s cubic-bezier(.16,.8,.2,1) .48s both,orbit-spin-back 138s linear 1.95s infinite!important}
- .orbit.three{animation:orbit-arrive 1.5s cubic-bezier(.16,.8,.2,1) .62s both,orbit-spin 176s linear 2.1s infinite!important}
- .stars{animation:star-glimmer 14s ease-in-out 1s infinite alternate!important;opacity:.94}
- .star-map{animation:map-drift 48s ease-in-out infinite alternate!important}
- .nebula:before{animation:nebula-drift 54s ease-in-out 1.5s infinite alternate!important}
- .nebula:after{display:none!important}
- .stage:before{animation:heart-halo 8.5s ease-in-out 2.2s infinite!important}
- .seal{animation:seal-glow 1.5s ease-out .7s both,heart-halo 9s ease-in-out 2.3s infinite!important}
- .moon-sigil{animation:spark-in 1s ease-out 1.08s forwards,moon-breathe 6.5s ease-in-out 2s infinite!important}
- .heart-icon{animation:heart-pulse 3.9s ease-in-out 2.4s infinite!important}
- .spark.s1,.spark.s4{display:block!important;animation:spark-in .8s ease-out 1.25s both,spark-float 6.8s ease-in-out 2.1s infinite!important}
- .float:nth-child(-n+3){display:block!important;animation:float-away var(--duration,38s) var(--delay,0s) linear infinite!important}
+ .world-globe{animation:none!important;opacity:.82}
+ .world-globe .globe-spin{animation:world-turn 112s linear infinite!important}
+ .world-orbits .orbit-satellite{animation:none!important}
+ .world-orbits .orbit-glint{animation:orbit-glint-breathe 9s ease-in-out infinite}
+ .orbit{animation:none!important}
+ .stars,.star-map,.nebula:before,.nebula:after,.stage:before,.seal,.moon-sigil,.spark,.float{
+  animation:none!important;
+ }
+ .seal{opacity:.7}
+ .moon-sigil{opacity:.8}
+ .spark{opacity:.78}
+ .heart-icon{animation:heart-pulse 5.2s ease-in-out 2.4s infinite!important}
  .grain{opacity:.045}
 }
-/* Constrained hardware still gets the same scene, just with gentler pacing. */
+/* Constrained hardware gets only the globe's very slow rotation. */
 @media(prefers-reduced-motion:no-preference){
  body.motion-lite .world-globe .globe-spin{animation-duration:132s!important}
  body.motion-lite .orbit.three{animation-duration:1.5s,220s!important}
@@ -628,7 +626,8 @@ body.motion-reduced .stage:before{animation:none!important}
   body.motion-lite .world-globe .globe-spin{animation-duration:132s!important}
   body.motion-lite .world-orbits .orbit-satellite,
   body.motion-lite .world-orbits .orbit-glint{animation:none!important}
-  body.motion-lite .world-orbits .orbit-glint{opacity:.72}
+  body.motion-lite .world-orbits .orbit-glint{animation:none!important;opacity:.72}
+  body.motion-lite .heart-icon{animation:none!important}
   body.motion-lite .stars{animation:none!important;opacity:.88}
   body.motion-lite .star-map,
   body.motion-lite .nebula:before,

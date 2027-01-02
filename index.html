@@ -637,6 +637,10 @@ body.motion-reduced .stage:before{animation:none!important}
   body.motion-lite .moon-sigil{animation:none!important;opacity:.8}
   body.motion-lite .spark{animation:none!important;opacity:.78}
   body.motion-lite .float{display:none!important;animation:none!important}
+  /* Remove broad soft shadows from the globe on constrained hardware. Keep crisp rim rings. */
+  body.motion-lite .world-globe{
+    box-shadow:0 0 0 1px rgba(255,225,239,.16),0 0 0 7px rgba(215,190,244,.1)!important;
+  }
 }
 
 /* Keep the headline optically centered on touch layouts. The former negative
